@@ -4,6 +4,7 @@ import { useFormStatus } from "react-dom";
 import { useTranslations } from "next-intl";
 import { logoutAction } from "@/lib/auth/actions";
 import { useQueryClient } from "@tanstack/react-query";
+import { resetAnalytics } from "@/lib/analytics";
 
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
@@ -21,8 +22,10 @@ export function LogoutButton() {
   return (
     <form
       action={async () => {
-        // Drop cached data from the previous user before the redirect.
-        queryClient.clear();
+        // Nothing from this user may survive on a shared computer:
+        queryClient.clear(); // TanStack cache
+        resetAnalytics(); // analytics identity
+        navigator.serviceWorker?.controller?.postMessage("logout"); // pages cached for offline use
         await logoutAction();
       }}
     >
