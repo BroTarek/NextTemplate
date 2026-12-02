@@ -1,4 +1,5 @@
-export const dynamic = 'force-dynamic';
+// No 'export const dynamic': with cacheComponents (next.config.ts) route handlers are
+// dynamic by default and that segment option is no longer allowed.
 
 export async function GET(req: Request) {
   let intervalId: NodeJS.Timeout;
