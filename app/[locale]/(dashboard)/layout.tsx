@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 
@@ -15,6 +16,9 @@ import { AppShell } from "@/components/layout/AppShell";
  * Auth: proxy.ts already redirected guests. Pages that need a specific role
  * still call requireRole() (proxy is not a security boundary on its own).
  */
+/** Everything behind login: private, so never indexed or followed by crawlers. */
+export const metadata: Metadata = { robots: { index: false, follow: false, nocache: true } };
+
 export default function DashboardLayout({ children, modal }: { children: ReactNode; modal: ReactNode }) {
   return (
     <AppShell>

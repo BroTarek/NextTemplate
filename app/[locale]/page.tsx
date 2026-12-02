@@ -1,9 +1,26 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { intlLocale } from "@/i18n/routing";
+import { SITE_URL, buildPageMetadata } from "@/lib/seo/metadata";
+import { JsonLd, organizationSchema, websiteSchema } from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { FormattingShowcase } from "@/components/i18n/FormattingShowcase";
 
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Common" });
+  return buildPageMetadata({
+    locale: locale as Locale,
+    path: "/",
+    title: t("appName"),
+    description: "Enterprise frontend patterns for Next.js with a .NET backend: auth, i18n/RTL, caching, accessibility, testing.",
+  });
+}
+
 /** Landing page: an index of the notebook sections. */
-export default async function HomePage() {
+export default async function HomePage({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params;
   const t = await getTranslations("Nav");
 
   const sections = [
@@ -17,6 +34,7 @@ export default async function HomePage() {
 
   return (
     <main id="main" className="mx-auto max-w-4xl space-y-10 p-6">
+      <JsonLd data={[organizationSchema(SITE_URL), websiteSchema(SITE_URL, intlLocale[locale as Locale])]} />
       <ul className="grid gap-4 sm:grid-cols-2">
         {sections.map((s) => (
           <li key={s.href}>
