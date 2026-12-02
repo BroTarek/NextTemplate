@@ -46,7 +46,7 @@ export const env = createEnv({
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.url(),
-    NEXT_PUBLIC_API_URL: z.string().default("/api"),
+    NEXT_PUBLIC_API_URL: z.string().default("/api/bff"),
     NEXT_PUBLIC_SENTRY_DSN: z.url().optional(),
     NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
     NEXT_PUBLIC_POSTHOG_HOST: z.url().default("https://eu.i.posthog.com"),
