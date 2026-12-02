@@ -1,0 +1,22 @@
+# Local production-like stack:  docker compose up --build
+# The .NET API is a placeholder; point API_URL at your real backend.
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_APP_URL: http://localhost:3000
+        NEXT_PUBLIC_ROOT_DOMAIN: localhost:3000
+    ports: ["3000:3000"]
+    env_file: [.env.production.local] # secrets, not committed
+    environment:
+      APP_ENV: staging
+      API_URL: http://api:8080/api
+    depends_on: [api]
+    restart: unless-stopped
+
+  api:
+    image: ghcr.io/your-org/your-dotnet-api:latest
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+    expose: ["8080"]
