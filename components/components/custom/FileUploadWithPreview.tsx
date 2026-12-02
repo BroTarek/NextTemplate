@@ -24,10 +24,10 @@ interface UploadedFile {
     name: string
     size: number
     type: string
-    previewUrl?: string
+    previewUrl?: string | undefined
     progress: number
     status: 'uploading' | 'completed' | 'error'
-    errorMessage?: string
+    errorMessage?: string | undefined
 }
 
 export const FileUploadWithPreview = () => {

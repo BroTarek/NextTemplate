@@ -33,6 +33,7 @@ export const DragAndDrop: React.FC = () => {
 
     const newItems = [...items]
     const [draggedItem] = newItems.splice(draggedIndex, 1)
+    if (!draggedItem) return
     newItems.splice(index, 0, draggedItem)
 
     setDraggedIndex(index)

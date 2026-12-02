@@ -7,7 +7,7 @@ import { TableMode, TableState } from './types'
 export interface UseTableStateOptions {
   mode?: TableMode
   initialPageSize?: number
-  totalPages?: number
+  totalPages?: number | undefined
 }
 
 export function useTableState({

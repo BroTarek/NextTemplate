@@ -20,7 +20,7 @@ export const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = Object.fr
     role,
     new Set(ROLES.slice(0, index + 1).flatMap((r) => ADDED_PERMISSIONS[r])),
   ]),
-) as Record<Role, ReadonlySet<Permission>>;
+) as unknown as Record<Role, ReadonlySet<Permission>>;
 
 export function hasPermission(role: Role, permission: Permission): boolean {
   return ROLE_PERMISSIONS[role]?.has(permission) ?? false;

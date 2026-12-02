@@ -1,0 +1,3 @@
+# Runs on `git push`: whole-project checks that are too slow for every commit.
+npm run typecheck
+npm test -- --run --reporter=dot

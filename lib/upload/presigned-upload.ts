@@ -45,7 +45,7 @@ export async function uploadFile(file: File, { onProgress, signal }: UploadCallb
     method: "POST",
     headers: { "content-type": "application/json", [CSRF_HEADER]: getCsrfTokenFromDocument() ?? "" },
     body: JSON.stringify({ name: file.name, type: file.type, size: file.size }),
-    signal,
+    ...(signal && { signal }),
   });
   if (!presignRes.ok) {
     const { message } = (await presignRes.json().catch(() => ({}))) as { message?: string };
@@ -57,7 +57,7 @@ export async function uploadFile(file: File, { onProgress, signal }: UploadCallb
   //    must go to a third-party host, and the URL is already signed.
   await axios.put(presign.uploadUrl, file, {
     headers: { "Content-Type": file.type, ...presign.headers },
-    signal,
+    ...(signal && { signal }),
     onUploadProgress: (event) => {
       const total = event.total ?? file.size;
       onProgress?.(Math.round((event.loaded / total) * 100), event.loaded, total);
@@ -65,6 +65,6 @@ export async function uploadFile(file: File, { onProgress, signal }: UploadCallb
   });
 
   // 3. Tell .NET the upload is done (through the BFF: auth + CSRF handled by apiClient)
-  await apiClient.post(`/files/${presign.fileId}/complete`, undefined, { signal });
+  await apiClient.post(`/files/${presign.fileId}/complete`, undefined, { ...(signal && { signal }) });
   return { fileId: presign.fileId };
 }

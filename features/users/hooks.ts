@@ -19,7 +19,7 @@ export function useUsersQueryState() {
 }
 
 export async function fetchUsersPage(query: UsersQuery, signal?: AbortSignal): Promise<UsersPage> {
-  const { data } = await apiClient.get("/users", { params: query, signal });
+  const { data } = await apiClient.get("/users", { params: query, ...(signal && { signal }) });
   return { items: data.data, meta: data.meta };
 }
 

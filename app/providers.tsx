@@ -26,7 +26,7 @@ interface ProvidersProps {
   session: Session | null;
   flags: FlagValues;
   tenant: TenantConfig | null;
-  nonce?: string;
+  nonce?: string | undefined;
 }
 
 /**

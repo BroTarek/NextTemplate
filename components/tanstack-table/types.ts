@@ -12,11 +12,11 @@ export interface DataTableProps<TData> {
   data: TData[]
   columns: ColumnDef<TData, any>[]
   mode?: TableMode
-  totalPages?: number
+  totalPages?: number | undefined
   className?: string
   
   // Optional controlled states for server-side
-  state?: Partial<TableState>
+  state?: TableState | undefined
   onStateChange?: (state: TableState) => void
   
   // Placeholder text for search

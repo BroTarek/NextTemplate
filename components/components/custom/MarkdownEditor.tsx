@@ -223,7 +223,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           newParts.push(
             <img
               key={`img-${match.index}`}
-              src={safeUrl(match[2], { allowDataImages: true })}
+              src={safeUrl(match[2] ?? '', { allowDataImages: true })}
               alt={match[1]}
               className="max-w-full rounded-lg shadow-md my-2 border border-slate-700 inline-block"
             />
@@ -253,7 +253,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           newParts.push(
             <a
               key={`link-${match.index}`}
-              href={safeUrl(match[2])}
+              href={safeUrl(match[2] ?? '')}
               target="_blank"
               rel="noopener noreferrer"
               className="text-cyan-400 hover:text-cyan-300 underline font-medium transition-colors"
@@ -395,7 +395,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
         return null
       }
 
-      const headerRow = validRows[0]
+      const headerRow = validRows[0] ?? []
       const bodyRows = validRows.slice(1)
 
       tableRows = []
@@ -558,7 +558,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
       if (olMatch) {
         elements.push(
           <li key={`ol-${index}`} className="ms-5 list-decimal text-slate-300 my-1">
-            {parseInline(olMatch[2])}
+            {parseInline(olMatch[2] ?? '')}
           </li>
         )
         return

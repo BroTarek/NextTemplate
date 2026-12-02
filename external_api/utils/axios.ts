@@ -20,11 +20,11 @@ import { refreshSession, redirectToLogin } from '@/lib/auth/refresh-client';
 
 declare module 'axios' {
     export interface AxiosRequestConfig {
-        schema?: z.ZodSchema;
-        zodSchema?: z.ZodSchema;
-        skipValidation?: boolean;
-        schemaDescription?: Record<string, any>;
-        retryConfig?: RetryConfig;
+        schema?: z.ZodSchema | undefined;
+        zodSchema?: z.ZodSchema | undefined;
+        skipValidation?: boolean | undefined;
+        schemaDescription?: Record<string, any> | undefined;
+        retryConfig?: RetryConfig | undefined;
         _retry?: boolean;
         _authRetried?: boolean;
         retryCount?: number;
@@ -133,7 +133,7 @@ apiClient.interceptors.response.use(
 
         const domainError = !error.response ? analyzeNetworkError(error) : analyzeHttpError(error);
         // Same ID the BFF/.NET logged: search it in Sentry, Loki and Serilog.
-        (domainError as { correlationId?: string }).correlationId =
+        (domainError as { correlationId?: string | undefined }).correlationId =
             (config?.headers?.[CORRELATION_HEADER] as string | undefined) ?? undefined;
 
         // 2. Retry with backoff: only transient errors, only idempotent requests.

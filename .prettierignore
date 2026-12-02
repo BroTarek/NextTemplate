@@ -1,0 +1,15 @@
+.next
+out
+build
+coverage
+node_modules
+storybook-static
+playwright-report
+test-results
+package-lock.json
+public/mockServiceWorker.js
+lib/api/schema.d.ts
+# reference notes
+handelingAuth
+fetchingDataInNext
+*.md

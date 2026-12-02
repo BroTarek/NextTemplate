@@ -1,14 +1,14 @@
 import { FLAGS, type FlagDefinition, type FlagName, type FlagValues } from "./definitions";
 
 export interface FlagContext {
-  userId?: string;
-  role?: string;
-  tenantId?: string;
+  userId?: string | undefined;
+  role?: string | undefined;
+  tenantId?: string | undefined;
   environment: "development" | "staging" | "production";
   /** Per-tenant switches from lib/tenant (they win over everything else) */
-  tenantOverrides?: Record<string, boolean>;
+  tenantOverrides?: Record<string, boolean> | undefined;
   /** Remote overrides from the flags service (kill switches) */
-  remote?: Partial<Record<FlagName, Partial<FlagDefinition>>>;
+  remote?: Partial<Record<FlagName, Partial<FlagDefinition>>> | undefined;
 }
 
 /**
@@ -28,7 +28,8 @@ export function bucket(flag: string, userId: string): number {
 export function evaluateFlag(name: FlagName, ctx: FlagContext): boolean {
   const def: FlagDefinition = { ...FLAGS[name], ...ctx.remote?.[name] };
 
-  if (ctx.tenantOverrides && name in ctx.tenantOverrides) return ctx.tenantOverrides[name];
+  const tenantOverride = ctx.tenantOverrides?.[name];
+  if (tenantOverride !== undefined) return tenantOverride;
   if (def.environments && !def.environments.includes(ctx.environment)) return false;
   if (def.tenants && (!ctx.tenantId || !def.tenants.includes(ctx.tenantId))) return false;
   if (def.roles && (!ctx.role || !def.roles.includes(ctx.role))) return false;

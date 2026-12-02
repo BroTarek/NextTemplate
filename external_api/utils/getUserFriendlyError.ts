@@ -7,10 +7,10 @@ import { DetailedValidationError } from '../errors/DetailedValidationError';
 export interface ErrorWithAction {
     title: string;
     message: string;
-    action?: string;
-    actionType?: 'retry' | 'check_network' | 'check_url' | 'contact_support' | 'refresh' | 'check_input' | 'login';
-    technicalDetails?: string;
-    status?: number;
+    action?: string | undefined;
+    actionType?: 'retry' | 'check_network' | 'check_url' | 'contact_support' | 'refresh' | 'check_input' | 'login' | undefined;
+    technicalDetails?: string | undefined;
+    status?: number | undefined;
 }
 
 export function getUserFriendlyError(error: unknown): ErrorWithAction {

@@ -12,7 +12,7 @@ import { createFieldSchema, type CreateFieldInput } from "./schema";
 
 export type CreateFieldState =
   | { ok: true; field: JobField }
-  | { ok: false; message?: string; errors?: Record<string, string[] | undefined> };
+  | { ok: false; message?: string | undefined; errors?: Record<string, string[] | undefined> | undefined };
 
 /**
  * Mutation via server action:

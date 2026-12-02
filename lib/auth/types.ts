@@ -4,7 +4,7 @@ export interface SessionUser extends UserAttributes {
   email: string;
   name: string;
   role: Role;
-  tenantId?: string;
+  tenantId?: string | undefined;
 }
 
 export interface Session {
@@ -29,7 +29,7 @@ export interface AuthFormState {
   error?: string;
   /** Neutral confirmation (e.g. "if an account exists, we sent a link") */
   success?: string;
-  fieldErrors?: Record<string, string[]>;
+  fieldErrors?: Record<string, string[] | undefined> | undefined;
   /** Echo back non-secret values so the form keeps them after an error */
   values?: { email?: string };
 }

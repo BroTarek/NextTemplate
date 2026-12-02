@@ -22,7 +22,7 @@ function mulberry32(seed: number) {
   };
 }
 const rand = mulberry32(42);
-const pick = <T,>(list: readonly T[]) => list[Math.floor(rand() * list.length)];
+const pick = <T,>(list: readonly T[]): T => list[Math.floor(rand() * list.length)]!;
 const BASE = Date.UTC(2026, 0, 1);
 
 export const users: User[] = Array.from({ length: 500 }, (_, i) => {
@@ -61,14 +61,14 @@ void revenue; // month labels are formatted with Intl in the chart
 export const signupsByRole: RoleCount[] = ROLES.map((role) => ({ role, count: users.filter((u) => u.role === role).length }));
 
 export const audit: AuditEntry[] = Array.from({ length: 60 }, (_, i) => {
-  const actor = users[Math.floor(rand() * 20)];
+  const actor = users[Math.floor(rand() * 20)]!;
   const action = pick(["created", "updated", "deleted", "login"] as const);
   return {
     id: `a${i}`,
     at: new Date(Date.UTC(2026, 11, 2, 10) - i * 47 * 60_000).toISOString(),
     actor: { id: actor.id, name: actor.name },
     action,
-    entity: { type: "user", id: String(100 + i), label: users[100 + i].name },
+    entity: { type: "user", id: String(100 + i), label: users[100 + i]!.name },
     changes:
       action === "updated"
         ? [

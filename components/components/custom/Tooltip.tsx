@@ -83,7 +83,7 @@ export const Tooltip: React.FC<TooltipProps> = ({ text, children }) => {
 
   return (
     <>
-      {React.cloneElement(children as React.ReactElement<ReactElement>, {
+      {React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         ref: targetRef,
         onMouseEnter: handleMouseEnter,
         onMouseLeave: handleMouseLeave,

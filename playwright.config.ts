@@ -1,4 +1,4 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices, type ReporterDescription } from "@playwright/test";
 
 export const STORAGE_STATE = "playwright/.auth/manager.json";
 
@@ -24,7 +24,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: process.env.CI ? [["html", { open: "never" }], ["github"]] : [["html"], ["list"]],
+  reporter: (process.env.CI ? [["html", { open: "never" }], ["github"]] : [["html"], ["list"]]) as ReporterDescription[],
 
   use: {
     baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL ?? "http://localhost:3000",

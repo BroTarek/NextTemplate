@@ -22,7 +22,7 @@ export function ExportMenu<T>({ filename, rows, columns }: ExportMenuProps<T>) {
   const timeZone = useTimeZone() ?? "Africa/Cairo";
   const [busy, setBusy] = useState<ExportFormat | null>(null);
 
-  const headers: Record<string, string> = { name: tUsers("name"), email: tUsers("email"), role: tUsers("role"), createdAt: tUsers("createdAt") };
+  const headers = { name: tUsers("name"), email: tUsers("email"), role: tUsers("role"), createdAt: tUsers("createdAt") } as Partial<Record<keyof T & string, string>>;
 
   async function run(format: ExportFormat) {
     setBusy(format);

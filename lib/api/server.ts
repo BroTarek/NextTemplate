@@ -61,7 +61,7 @@ async function dotnetRequest<T>(path: string, init: DotnetInit): Promise<{ statu
   const res = await fetch(`${process.env.API_URL}${path}`, {
     ...rest,
     headers: requestHeaders,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    ...(body !== undefined && { body: JSON.stringify(body) }),
     // Mutations and per-user reads must never be cached across users.
     cache: rest.cache ?? "no-store",
   });

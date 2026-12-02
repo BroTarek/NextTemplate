@@ -1,0 +1,2 @@
+# Runs on `git commit`: lint + format ONLY the staged files (fast, seconds).
+npx lint-staged

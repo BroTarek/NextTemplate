@@ -1,10 +1,9 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
-    "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
@@ -13,22 +12,41 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": ["./*"]
-    }
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./*"] },
+
+    /* ── Strictness ──────────────────────────────────────────────────────
+     * "strict" turns on null checks, noImplicitAny, strictFunctionTypes…
+     * The flags below catch bug classes that "strict" still lets through. */
+    "strict": true,
+    // arr[i] and record[key] are `T | undefined`, not `T`: an out-of-range index
+    // or missing key is the #1 runtime "cannot read properties of undefined".
+    "noUncheckedIndexedAccess": true,
+    // `{ title?: string }` means "may be absent", not "may be undefined":
+    // stops `{ title: undefined }` silently overwriting defaults in spreads.
+    "exactOptionalPropertyTypes": true,
+    // A subclass method meant to override must say `override` (catches typos/renames).
+    "noImplicitOverride": true,
+    // `obj.someKey` on an index signature must be written `obj["someKey"]`.
+    "noPropertyAccessFromIndexSignature": false,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "useUnknownInCatchVariables": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowUnreachableCode": false
   },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
-  ],
-  "exclude": ["node_modules"]
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "**/*.mts"],
+  "exclude": [
+    "node_modules",
+    // Notes and copied experiments kept for reference; not compiled (they
+    // contain JSX in .ts files, placeholder code and other projects' imports).
+    "handelingAuth",
+    "fetchingDataInNext",
+    "external_api/hybridApproach",
+    "components/components/custom/Forms/V1",
+    "components/components/custom/Forms/V2",
+    "components/components/custom/Forms/V3",
+    "components/components/custom/TwitchChat",
+    "storybook-static"
+  ]
 }

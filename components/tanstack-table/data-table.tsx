@@ -27,10 +27,7 @@ export function DataTable<TData>({
   showSearch = true,
 }: DataTableProps<TData>) {
   // Use local table state hook
-  const localTableState = useTableState({
-    mode,
-    totalPages,
-  })
+  const localTableState = useTableState({ mode, totalPages })
 
   // Support controlled or uncontrolled state
   const isControlled = !!controlledState && !!onStateChange
@@ -73,16 +70,21 @@ export function DataTable<TData>({
     onPaginationChange: handlePaginationChange,
     getCoreRowModel: getCoreRowModel(),
     
-    // Client-side models (only if mode is 'client')
-    getFilteredRowModel: mode === 'client' ? getFilteredRowModel() : undefined,
-    getSortedRowModel: mode === 'client' ? getSortedRowModel() : undefined,
-    getPaginationRowModel: mode === 'client' ? getPaginationRowModel() : undefined,
-    
-    // Server-side manual transformation flags
-    manualFiltering: mode === 'server',
-    manualSorting: mode === 'server',
-    manualPagination: mode === 'server',
-    pageCount: mode === 'server' ? totalPages : undefined,
+    // Client mode: the table filters/sorts/paginates in memory.
+    // Server mode: the API does it; the table only renders what it gets.
+    // (Options are omitted rather than set to undefined: exactOptionalPropertyTypes.)
+    ...(mode === 'client'
+      ? {
+          getFilteredRowModel: getFilteredRowModel(),
+          getSortedRowModel: getSortedRowModel(),
+          getPaginationRowModel: getPaginationRowModel(),
+        }
+      : {
+          manualFiltering: true,
+          manualSorting: true,
+          manualPagination: true,
+          ...(totalPages !== undefined && { pageCount: totalPages }),
+        }),
   })
 
   return (

@@ -88,7 +88,8 @@ export const PDFViewer = () => {
     const [isBookmarked, setIsBookmarked] = useState<boolean>(false)
 
     const totalPages = mockPDFData.length
-    const currentPageData = mockPDFData[currentPage - 1]
+    // currentPage is clamped to 1..totalPages by the controls; fall back to page 1 defensively.
+    const currentPageData = (mockPDFData[currentPage - 1] ?? mockPDFData[0])!
 
     const handlePrevPage = () => {
         if (currentPage > 1) setCurrentPage((prev) => prev - 1)

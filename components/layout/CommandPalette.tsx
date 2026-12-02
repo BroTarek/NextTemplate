@@ -93,8 +93,7 @@ export function CommandPalette() {
             <Command.Item
               key={locale}
               value={`language ${locale}`}
-              // @ts-expect-error -- params match the current pathname
-              onSelect={() => run(() => router.replace({ pathname, params }, { locale }))}
+              onSelect={() => run(() => router.replace({ pathname, params } as Parameters<typeof router.replace>[0], { locale }))}
               className="cursor-pointer rounded-md px-3 py-2 text-sm text-foreground aria-selected:bg-muted"
             >
               {locale.toUpperCase()}

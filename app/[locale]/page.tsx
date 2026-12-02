@@ -34,7 +34,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <main id="main" className="mx-auto max-w-4xl space-y-10 p-6">
-      <JsonLd data={[organizationSchema(SITE_URL), websiteSchema(SITE_URL, intlLocale[locale as Locale])]} />
+      <JsonLd data={[organizationSchema(SITE_URL), websiteSchema(SITE_URL, intlLocale[locale as Locale] ?? "en-US")]} />
       <ul className="grid gap-4 sm:grid-cols-2">
         {sections.map((s) => (
           <li key={s.href}>

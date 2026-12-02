@@ -1,0 +1,2 @@
+# Conventional Commits (feat:, fix:, chore:…) → readable history and automatic changelogs.
+npx --no -- commitlint --edit "$1"

@@ -1,6 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { getSession } from "@/lib/auth/session";
-import { RevenueChart, SignupsByRoleChart } from "@/components/charts/lazy";
+import { RevenueChart, SignupsByRoleChart } from "./charts/lazy";
 import { getKpis, getRecentActivity, getRevenueSeries, getSignupsByRole } from "./data";
 
 /** Async server components: each one suspends until ITS data is ready. */

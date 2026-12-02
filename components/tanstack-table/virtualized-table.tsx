@@ -94,6 +94,7 @@ export function VirtualizedTable<TData>({
           {paddingTop > 0 && <tr aria-hidden="true"><td style={{ height: paddingTop }} /></tr>}
           {items.map((virtualRow) => {
             const row = rows[virtualRow.index];
+            if (!row) return null;
             return (
               <tr
                 key={row.id}

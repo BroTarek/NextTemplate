@@ -25,7 +25,7 @@ export const LanguageSwitcher: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
-  const currentLang = languages.find((l) => l.code === locale) || languages[0]
+  const currentLang = (languages.find((l) => l.code === locale) ?? languages[0])!
 
   // Close dropdown on outside click
   useEffect(() => {

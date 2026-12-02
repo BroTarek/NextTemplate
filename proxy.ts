@@ -18,7 +18,7 @@
  * on the data. Server actions, route handlers and .NET must check again
  * (Next.js CVE-2025-29927 bypassed middleware with a crafted header).
  */
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing, type Locale } from "@/i18n/routing";
 import {
@@ -40,7 +40,7 @@ const handleI18nRouting = createIntlMiddleware(routing);
 
 /** "/ar/users/5" → { locale: "ar", path: "/users/5" } */
 function splitLocale(pathname: string): { locale: Locale; path: string } {
-  const [, first, ...rest] = pathname.split("/");
+  const [, first = "", ...rest] = pathname.split("/");
   if ((routing.locales as readonly string[]).includes(first)) {
     return { locale: first as Locale, path: `/${rest.join("/")}` };
   }

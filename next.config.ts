@@ -71,9 +71,10 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
 export default withSentryConfig(withBundleAnalyzer(withNextIntl(nextConfig)), {
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-  authToken: process.env.SENTRY_AUTH_TOKEN, // CI only: uploads source maps
+  ...(process.env.SENTRY_ORG && { org: process.env.SENTRY_ORG }),
+  ...(process.env.SENTRY_PROJECT && { project: process.env.SENTRY_PROJECT }),
+  // CI only: uploads source maps
+  ...(process.env.SENTRY_AUTH_TOKEN && { authToken: process.env.SENTRY_AUTH_TOKEN }),
   silent: !process.env.CI,
   // Upload source maps to Sentry, then delete them so they are not served publicly.
   sourcemaps: { deleteSourcemapsAfterUpload: true },

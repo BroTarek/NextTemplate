@@ -33,7 +33,7 @@ export const Calender = () => {
     const today = useMemo(() => new Date(), [])
     const [currentDate, setCurrentDate] = useState<Date>(new Date())
     const [selectedDateStr, setSelectedDateStr] = useState<string>(
-        today.toISOString().split('T')[0]
+        today.toISOString().slice(0, 10)
     )
     const [viewMode, setViewMode] = useState<'month' | 'agenda'>('month')
 
@@ -41,14 +41,14 @@ export const Calender = () => {
     const [events, setEvents] = useState<CalendarEvent[]>([
         {
             id: '1',
-            dateStr: today.toISOString().split('T')[0],
+            dateStr: today.toISOString().slice(0, 10),
             title: 'Design Review & Sprint Planning',
             time: '10:00 AM',
             category: 'work'
         },
         {
             id: '2',
-            dateStr: today.toISOString().split('T')[0],
+            dateStr: today.toISOString().slice(0, 10),
             title: 'Team Sync & Standup',
             time: '02:30 PM',
             category: 'meeting'
@@ -56,8 +56,7 @@ export const Calender = () => {
         {
             id: '3',
             dateStr: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2)
-                .toISOString()
-                .split('T')[0],
+                .toISOString().slice(0, 10),
             title: 'Production Build Release',
             time: '09:00 AM',
             category: 'urgent'
@@ -65,8 +64,7 @@ export const Calender = () => {
         {
             id: '4',
             dateStr: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5)
-                .toISOString()
-                .split('T')[0],
+                .toISOString().slice(0, 10),
             title: 'Doctor Appointment',
             time: '04:00 PM',
             category: 'personal'
@@ -102,7 +100,7 @@ export const Calender = () => {
             const date = new Date(year, month - 1, daysInPrevMonth - i)
             cells.push({
                 date,
-                dateStr: date.toISOString().split('T')[0],
+                dateStr: date.toISOString().slice(0, 10),
                 isCurrentMonth: false,
                 isToday: false
             })
@@ -111,7 +109,7 @@ export const Calender = () => {
         // Current month days
         for (let d = 1; d <= daysInMonth; d++) {
             const date = new Date(year, month, d)
-            const dateStr = date.toISOString().split('T')[0]
+            const dateStr = date.toISOString().slice(0, 10)
             const isToday =
                 date.getDate() === today.getDate() &&
                 date.getMonth() === today.getMonth() &&
@@ -131,7 +129,7 @@ export const Calender = () => {
             const date = new Date(year, month + 1, i)
             cells.push({
                 date,
-                dateStr: date.toISOString().split('T')[0],
+                dateStr: date.toISOString().slice(0, 10),
                 isCurrentMonth: false,
                 isToday: false
             })
@@ -150,7 +148,7 @@ export const Calender = () => {
 
     const handleToday = () => {
         setCurrentDate(new Date())
-        setSelectedDateStr(today.toISOString().split('T')[0])
+        setSelectedDateStr(today.toISOString().slice(0, 10))
     }
 
     const handleAddEvent = (e: React.FormEvent) => {

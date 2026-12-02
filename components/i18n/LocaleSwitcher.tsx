@@ -29,8 +29,7 @@ export function LocaleSwitcher() {
   function onChange(next: Locale) {
     startTransition(() => {
       // Dynamic segments (e.g. /users/[id]) must be passed back in.
-      // @ts-expect-error -- params always match the current pathname
-      router.replace({ pathname, params }, { locale: next });
+      router.replace({ pathname, params } as Parameters<typeof router.replace>[0], { locale: next });
     });
   }
 

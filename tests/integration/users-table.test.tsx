@@ -31,10 +31,10 @@ describe("UsersTable", () => {
 
   it("deletes optimistically after confirmation", async () => {
     renderWithProviders(<UsersTable />, { session: makeSession("admin"), searchParams: "?pageSize=10" });
-    const firstLink = (await screen.findAllByRole("link"))[0];
+    const firstLink = (await screen.findAllByRole("link"))[0]!;
     const name = firstLink.textContent!;
 
-    await userEvent.click(screen.getAllByRole("button", { name: /^Delete/ })[0]);
+    await userEvent.click(screen.getAllByRole("button", { name: /^Delete/ })[0]!);
     const dialog = await screen.findByRole("alertdialog");
     await userEvent.click(within(dialog).getByRole("button", { name: "Confirm" }));
 

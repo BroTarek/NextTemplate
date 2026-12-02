@@ -55,7 +55,7 @@ export function track<E extends keyof AnalyticsEvents>(event: E, properties: Ana
 }
 
 /** Internal ID + coarse traits only (role, tenant). No PII. */
-export function identify(userId: string, traits: { role: string; tenantId?: string }): void {
+export function identify(userId: string, traits: { role: string; tenantId?: string | undefined }): void {
   if (!enabled) return;
   posthog.identify(userId, traits);
   if (traits.tenantId) posthog.group("tenant", traits.tenantId);

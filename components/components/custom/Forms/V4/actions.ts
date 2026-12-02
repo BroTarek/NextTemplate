@@ -20,7 +20,7 @@ export interface ServerActionResult {
   message: string
   submittedData?: V4FormValues
   /** Field path → messages. Zod paths or .NET ValidationProblemDetails keys. */
-  errors?: Record<string, string[] | undefined>
+  errors?: Record<string, string[] | undefined> | undefined
 }
 
 export async function submitV4ApplicantForm(

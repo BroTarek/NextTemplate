@@ -50,9 +50,9 @@ function offsetMinutes(instant: Date, timeZone: string): number {
  * Handles DST because the offset is computed for that specific instant.
  */
 export function zonedLocalToUtc(localValue: string, timeZone: string): string {
-  const [date, time = "00:00"] = localValue.split("T");
-  const [y, m, d] = date.split("-").map(Number);
-  const [hh, mm] = time.split(":").map(Number);
+  const [date = "", time = "00:00"] = localValue.split("T");
+  const [y = 1970, m = 1, d = 1] = date.split("-").map(Number);
+  const [hh = 0, mm = 0] = time.split(":").map(Number);
   const guess = new Date(Date.UTC(y, m - 1, d, hh, mm));
   const offset = offsetMinutes(guess, timeZone);
   return new Date(guess.getTime() - offset * 60_000).toISOString();

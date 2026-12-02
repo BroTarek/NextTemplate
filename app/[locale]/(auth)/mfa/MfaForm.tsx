@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { verifyMfaAction } from "@/lib/auth/actions";
 import type { AuthFormState } from "@/lib/auth/types";
 
-export function MfaForm({ callbackUrl }: { callbackUrl?: string }) {
+export function MfaForm({ callbackUrl }: { callbackUrl?: string | undefined }) {
   const t = useTranslations("Auth");
   const [state, formAction, isPending] = useActionState<AuthFormState | null, FormData>(verifyMfaAction, null);
   const codeError = state?.fieldErrors?.code?.[0];

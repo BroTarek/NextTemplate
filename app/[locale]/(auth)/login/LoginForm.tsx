@@ -12,7 +12,7 @@ import { Turnstile } from "@/components/security/Turnstile";
  * before hydration. useActionState gives pending state + returned errors.
  * Field errors come from Zod (server) or from .NET 422 ValidationProblemDetails.
  */
-export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
+export function LoginForm({ callbackUrl }: { callbackUrl?: string | undefined }) {
   const t = useTranslations("Auth");
   const [state, formAction, isPending] = useActionState<AuthFormState | null, FormData>(loginAction, null);
 

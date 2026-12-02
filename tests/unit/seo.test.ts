@@ -28,6 +28,6 @@ describe("SEO", () => {
   it("production allows public pages and blocks private areas", () => {
     vi.stubEnv("APP_ENV", "production");
     const rules = robots().rules as { disallow: string[] }[];
-    expect(rules[0].disallow).toEqual(expect.arrayContaining(["/api/", "/dashboard", "/*/dashboard"]));
+    expect(rules[0]?.disallow).toEqual(expect.arrayContaining(["/api/", "/dashboard", "/*/dashboard"]));
   });
 });

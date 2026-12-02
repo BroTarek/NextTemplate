@@ -83,7 +83,8 @@ export const AutoComplete: React.FC<AutoCompleteProps> = ({
     } else if (e.key === 'Enter') {
       e.preventDefault()
       if (highlightedIndex >= 0 && highlightedIndex < filteredOptions.length) {
-        handleSelect(filteredOptions[highlightedIndex])
+        const option = filteredOptions[highlightedIndex]
+        if (option) handleSelect(option)
       }
     } else if (e.key === 'Escape') {
       setIsOpen(false)

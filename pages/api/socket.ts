@@ -1,6 +1,6 @@
 import { Server as NetServer } from 'http';
 import { NextApiRequest } from 'next';
-import { Server as ServerIO } from 'ws';
+import { WebSocketServer as ServerIO } from 'ws';
 
 export const config = {
   api: {

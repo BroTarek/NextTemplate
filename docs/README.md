@@ -85,7 +85,7 @@ explain *why*, plus a short guide in `docs/`. Status after this branch: all item
 ## 10. Performance
 | Item | Where |
 |---|---|
-| `next/dynamic` for heavy components | `components/lazy/index.tsx`, `components/charts/lazy.tsx` |
+| `next/dynamic` for heavy components | `components/lazy/index.tsx`, `features/dashboard/charts/lazy.tsx` |
 | Virtualization, infinite scroll | `components/tanstack-table/virtualized-table.tsx`, `features/users/{useInfiniteUsers.ts,UserDirectory.tsx}` |
 | React Compiler, bundle analysis, Web Vitals | `next.config.ts`, `npm run analyze`, `components/perf/WebVitals.tsx`, `docs/performance.md` |
 
@@ -120,7 +120,7 @@ explain *why*, plus a short guide in `docs/`. Status after this branch: all item
 | Multi-tenancy | `lib/tenant/`, `proxy.ts` |
 | Audit trail UI | `features/audit/`, `app/[locale]/(dashboard)/audit` |
 | CSV / Excel / PDF export | `lib/export/`, `components/export/ExportMenu.tsx` |
-| Charts and dashboards | `components/charts/`, `app/[locale]/(dashboard)/dashboard` |
+| Charts and dashboards | `features/dashboard/charts/`, `app/[locale]/(dashboard)/dashboard` |
 
 ## Not in this branch
 

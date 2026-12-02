@@ -28,8 +28,8 @@ export function generateNonce(): string {
 interface CspOptions {
   nonce: string;
   isDev: boolean;
-  sentryReportUri?: string;
-  apiOrigin?: string;
+  sentryReportUri?: string | undefined;
+  apiOrigin?: string | undefined;
 }
 
 export function buildCsp({ nonce, isDev, sentryReportUri, apiOrigin }: CspOptions): string {

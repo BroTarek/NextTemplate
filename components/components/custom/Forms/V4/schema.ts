@@ -4,7 +4,7 @@ import { z } from 'zod'
 export const skillItemSchema = z.object({
   name: z.string().min(1, { message: 'Skill name is required' }),
   level: z.enum(['beginner', 'intermediate', 'expert'], {
-    required_error: 'Select a proficiency level',
+    error: 'Select a proficiency level',
   }),
 })
 
@@ -18,7 +18,7 @@ const developerRoleSchema = z.object({
     .min(1, { message: 'GitHub URL is required' })
     .url({ message: 'Must be a valid URL (e.g. https://github.com/username)' }),
   primaryStack: z.enum(['frontend', 'backend', 'fullstack'], {
-    required_error: 'Select your primary stack',
+    error: 'Select your primary stack',
   }),
 })
 
@@ -29,17 +29,17 @@ const designerRoleSchema = z.object({
     .min(1, { message: 'Portfolio URL is required' })
     .url({ message: 'Must be a valid URL (e.g. https://dribbble.com/designer)' }),
   designTool: z.enum(['figma', 'adobe_xd', 'sketch'], {
-    required_error: 'Select your primary design tool',
+    error: 'Select your primary design tool',
   }),
 })
 
 const managerRoleSchema = z.object({
   role: z.literal('manager'),
   teamSize: z.coerce
-    .number({ invalid_type_error: 'Must be a valid number' })
+    .number({ error: 'Must be a valid number' })
     .min(1, { message: 'Team size must be at least 1' }),
   managementStyle: z.enum(['agile', 'kanban', 'waterfall'], {
-    required_error: 'Select a management style',
+    error: 'Select a management style',
   }),
 })
 

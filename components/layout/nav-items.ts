@@ -1,4 +1,5 @@
 import type { Action, ResourceType } from "@/lib/authz/types";
+import type { FlagName } from "@/lib/flags/definitions";
 
 /** Single source of truth for the sidebar, breadcrumbs and command palette. */
 export interface NavItem {
@@ -9,7 +10,7 @@ export interface NavItem {
   /** Hidden unless the user has this permission */
   requires?: { action: Action; resource: ResourceType };
   /** Feature flag that must be on (lib/flags) */
-  flag?: string;
+  flag?: FlagName;
 }
 
 export const NAV_ITEMS: NavItem[] = [

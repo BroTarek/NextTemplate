@@ -6,7 +6,7 @@
 |---|---|
 | React Compiler (auto-memoisation) | `next.config.ts` → `reactCompiler: true` |
 | Partial Prerendering + streaming | `cacheComponents: true`; Suspense per widget (`dashboard/page.tsx`) |
-| Lazy loading heavy components | `components/lazy/index.tsx`, `components/charts/lazy.tsx` (`next/dynamic`) |
+| Lazy loading heavy components | `components/lazy/index.tsx`, `features/dashboard/charts/lazy.tsx` (`next/dynamic`) |
 | Virtualized lists/tables | `components/tanstack-table/virtualized-table.tsx` (TanStack Virtual) |
 | Infinite scrolling | `features/users/useInfiniteUsers.ts` + `UserDirectory.tsx` |
 | Server prefetch → no client waterfall | `users/page.tsx` (`prefetchQuery` + `HydrationBoundary`) |

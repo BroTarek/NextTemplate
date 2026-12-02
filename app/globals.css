@@ -100,6 +100,25 @@
   --color-chart-5: var(--chart-5);
 }
 
+/*
+ * Unsupported-browser notice (works without JavaScript).
+ * The banner is visible by default and hidden in every browser that supports
+ * oklch() colours: Chrome/Edge 111+, Firefox 113+, Safari 15.4+, which matches
+ * the browserslist in package.json. The design tokens above need oklch anyway.
+ */
+.unsupported-browser {
+  display: block;
+  padding: 0.75rem 1rem;
+  background: #b45309;
+  color: #fff;
+  text-align: center;
+}
+@supports (color: oklch(0% 0 0)) {
+  .unsupported-browser {
+    display: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

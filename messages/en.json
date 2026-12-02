@@ -13,7 +13,8 @@
     "noResults": "No results found.",
     "skipToContent": "Skip to main content",
     "offline": "You are offline. Changes will sync when you reconnect.",
-    "backOnline": "You are back online."
+    "backOnline": "You are back online.",
+    "unsupportedBrowser": "Your browser is too old for this app. Please update Chrome, Edge, Firefox or Safari."
   },
   "Nav": {
     "home": "Home",

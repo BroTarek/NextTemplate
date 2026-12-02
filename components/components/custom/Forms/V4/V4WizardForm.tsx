@@ -67,7 +67,7 @@ export function V4WizardForm() {
     if (!serverResult?.errors) return
     const { applied } = applyServerErrors(setError, serverResult.errors, { focus: false })
     const firstStep = applied
-      .map((path) => STEP_OF_FIELD[path.split('.')[0]])
+      .map((path) => STEP_OF_FIELD[path.split('.')[0] ?? ''])
       .filter((step): step is number => step !== undefined)
       .sort((a, b) => a - b)[0]
     if (firstStep && firstStep !== state.currentStep) {

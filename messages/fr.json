@@ -13,7 +13,8 @@
     "noResults": "Aucun résultat.",
     "skipToContent": "Aller au contenu principal",
     "offline": "Vous êtes hors ligne. Les modifications seront synchronisées à la reconnexion.",
-    "backOnline": "Vous êtes de nouveau en ligne."
+    "backOnline": "Vous êtes de nouveau en ligne.",
+    "unsupportedBrowser": "Votre navigateur est trop ancien pour cette application. Mettez à jour Chrome, Edge, Firefox ou Safari."
   },
   "Nav": {
     "home": "Accueil",
