@@ -1,5 +1,4 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
 import {
     fetchFields,
     fetchFieldById,
@@ -9,8 +8,6 @@ import {
 } from './api';
 import { fieldKeys } from "./keys";
 import { safeArray, safeString, safeNumber, safeObject } from "../../utils/utilities";
-import { DetailedValidationError } from '../../errors/DetailedValidationError';
-import { NetworkError, NetworkErrorType } from '../../errors/NetworkError';
 import { toResult, Result } from '../../utils/result';
 import { ErrorWithAction } from '../../utils/getUserFriendlyError';
 
@@ -33,17 +30,14 @@ function normaliseField(raw: unknown): Field {
 export const useFields = (filters = {}) => {
     return useQuery({
         queryKey: fieldKeys.list(filters),
-        select: normaliseField,
+        // FIXED: the list endpoint returns { data: Field[], pagination }, so the old
+        // `select: normaliseField` turned the whole response into ONE empty Field.
+        select: (res) => ({ ...res, data: safeArray<unknown>(res.data).map(normaliseField) }),
         queryFn: ({ signal }: { signal?: AbortSignal }) => fetchFields(filters, signal),
-        retry: (failureCount, error) => {
-            if (axios.isCancel(error) || (error instanceof NetworkError && error.type === NetworkErrorType.ABORTED)) {
-                return false; // Don't retry cancelled requests
-            }
-            if (error instanceof DetailedValidationError) {
-                return false; // Don't retry validation errors
-            }
-            return failureCount < 3;
-        },
+        // FIXED: a custom `retry` here re-introduced the "double retry" problem
+        // (axios already retries transient errors 3x → up to 12 requests).
+        // Query-level retry stays off (queryClient default); axios owns retries.
+        retry: false,
     });
 };
 

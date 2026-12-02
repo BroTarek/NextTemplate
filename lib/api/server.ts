@@ -14,7 +14,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { ACCESS_COOKIE } from "@/lib/auth/config";
 import { CORRELATION_HEADER, getCorrelationId } from "@/lib/observability/correlation";
-import { ApiEnvelopeError, unwrap, type ApiResponse } from "./envelope";
+import { ApiEnvelopeError, unwrap, type ApiResponse, type Paginated } from "./envelope";
 
 export const API_VERSION_HEADER = "api-version";
 export const TENANT_HEADER = "x-tenant-id";
@@ -28,7 +28,22 @@ interface DotnetInit extends Omit<RequestInit, "body"> {
   apiVersion?: string;
 }
 
+/** Returns the unwrapped `data`. */
 export async function dotnetFetch<T>(path: string, init: DotnetInit = {}): Promise<T> {
+  const { status, body } = await dotnetRequest<T>(path, init);
+  if (status === 204) return undefined as T;
+  return unwrap(status, body);
+}
+
+/** For list endpoints: keeps the envelope's pagination `meta` next to the items. */
+export async function dotnetFetchPaginated<T>(path: string, init: DotnetInit = {}): Promise<Paginated<T>> {
+  const { status, body } = await dotnetRequest<T[]>(path, init);
+  const items = unwrap(status, body);
+  if (!body.meta) throw new ApiEnvelopeError(status, `Expected pagination meta from ${path}`);
+  return { items, meta: body.meta };
+}
+
+async function dotnetRequest<T>(path: string, init: DotnetInit): Promise<{ status: number; body: ApiResponse<T> }> {
   const { body, anonymous, accessToken, apiVersion, headers: extra, ...rest } = init;
   const cookieStore = await cookies();
   const incoming = await headers();
@@ -51,7 +66,7 @@ export async function dotnetFetch<T>(path: string, init: DotnetInit = {}): Promi
     cache: rest.cache ?? "no-store",
   });
 
-  if (res.status === 204) return undefined as T;
+  if (res.status === 204) return { status: 204, body: { success: true, data: null } };
 
   let json: ApiResponse<T>;
   try {
@@ -64,5 +79,5 @@ export async function dotnetFetch<T>(path: string, init: DotnetInit = {}): Promi
     const problem = json as unknown as { title?: string; errors: Record<string, string[]>; traceId?: string };
     throw new ApiEnvelopeError(res.status, problem.title ?? "Validation failed", problem.errors, problem.traceId);
   }
-  return unwrap(res.status, json);
+  return { status: res.status, body: json };
 }

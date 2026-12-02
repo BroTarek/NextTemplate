@@ -2,7 +2,7 @@
 import "server-only";
 import { cache } from "react";
 import { notFound } from "next/navigation";
-import { dotnetFetch } from "@/lib/api/server";
+import { dotnetFetch, dotnetFetchPaginated } from "@/lib/api/server";
 import { ApiEnvelopeError } from "@/lib/api/envelope";
 import { userSchema, type User, type UsersPage, type UsersQuery } from "./types";
 
@@ -27,5 +27,5 @@ export async function getUsersPage(query: UsersQuery): Promise<UsersPage> {
     sort: query.sort,
     ...(query.role ? { role: query.role } : {}),
   });
-  return dotnetFetch<UsersPage>(`/users?${params}`);
+  return dotnetFetchPaginated<User>(`/users?${params}`);
 }
