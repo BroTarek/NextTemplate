@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useReducer, useActionState, startTransition } from 'react'
+import React, { useReducer, useActionState, startTransition, useEffect } from 'react'
+import { applyServerErrors } from '@/lib/forms/server-errors'
 import { useForm, FormProvider, FieldPath } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { v4FormSchema, V4FormValues, defaultV4FormValues } from './schema'
@@ -14,6 +15,32 @@ import { Step2ExperienceSkills } from './steps/Step2ExperienceSkills'
 import { Step3RoleSpecificDetails } from './steps/Step3RoleSpecificDetails'
 import { Step4ReviewSubmit } from './steps/Step4ReviewSubmit'
 import { User, Sparkles, Layers, CheckCircle2 } from 'lucide-react'
+
+/** Which wizard step owns each top-level field (used to jump to server errors). */
+const STEP_OF_FIELD: Record<string, number> = {
+  firstName: 1, lastName: 1, email: 1, role: 1,
+  hasWorkExperience: 2, skills: 2, currentCompany: 2, yearsExperience: 2,
+  githubUrl: 3, primaryStack: 3, portfolioUrl: 3, designTool: 3, teamSize: 3, managementStyle: 3,
+}
+
+function fieldsForStep(
+  step: number,
+  getValues: ReturnType<typeof useForm<V4FormValues>>['getValues']
+): FieldPath<V4FormValues>[] {
+  if (step === 1) return ['firstName', 'lastName', 'email', 'role']
+  if (step === 2) {
+    const fields: FieldPath<V4FormValues>[] = ['hasWorkExperience', 'skills']
+    if (getValues('hasWorkExperience')) fields.push('currentCompany', 'yearsExperience')
+    return fields
+  }
+  if (step === 3) {
+    const role = getValues('role')
+    if (role === 'developer') return ['githubUrl', 'primaryStack'] as FieldPath<V4FormValues>[]
+    if (role === 'designer') return ['portfolioUrl', 'designTool'] as FieldPath<V4FormValues>[]
+    if (role === 'manager') return ['teamSize', 'managementStyle'] as FieldPath<V4FormValues>[]
+  }
+  return []
+}
 
 export function V4WizardForm() {
   // 1. Wizard Step Navigation State Machine via useReducer
@@ -32,25 +59,26 @@ export function V4WizardForm() {
     mode: 'onChange',
   })
 
-  const { trigger, handleSubmit } = methods
+  const { trigger, handleSubmit, setError } = methods
+
+  // 4b. Server errors (server-side Zod or .NET 422) → the matching inputs.
+  //     Jump back to the first step that contains an invalid field.
+  useEffect(() => {
+    if (!serverResult?.errors) return
+    const { applied } = applyServerErrors(setError, serverResult.errors, { focus: false })
+    const firstStep = applied
+      .map((path) => STEP_OF_FIELD[path.split('.')[0]])
+      .filter((step): step is number => step !== undefined)
+      .sort((a, b) => a - b)[0]
+    if (firstStep && firstStep !== state.currentStep) {
+      dispatch({ type: 'GO_TO_STEP', payload: firstStep })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per server response
+  }, [serverResult])
 
   // 4. Step Validation Guards before advancing
   const handleNextStep = async () => {
-    let fieldsToValidate: FieldPath<V4FormValues>[] = []
-
-    if (state.currentStep === 1) {
-      fieldsToValidate = ['firstName', 'lastName', 'email', 'role']
-    } else if (state.currentStep === 2) {
-      fieldsToValidate = ['hasWorkExperience', 'skills']
-      if (methods.getValues('hasWorkExperience')) {
-        fieldsToValidate.push('currentCompany', 'yearsExperience')
-      }
-    } else if (state.currentStep === 3) {
-      const role = methods.getValues('role')
-      if (role === 'developer') fieldsToValidate = ['githubUrl', 'primaryStack']
-      else if (role === 'designer') fieldsToValidate = ['portfolioUrl', 'designTool']
-      else if (role === 'manager') fieldsToValidate = ['teamSize', 'managementStyle']
-    }
+    const fieldsToValidate = fieldsForStep(state.currentStep, methods.getValues)
 
     const isStepValid = await trigger(fieldsToValidate)
     if (isStepValid) {

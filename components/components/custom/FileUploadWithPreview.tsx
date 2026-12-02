@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useRef } from 'react'
+import { uploadFile, MAX_UPLOAD_BYTES, ALLOWED_TYPES } from '@/lib/upload/presigned-upload'
 import {
     UploadCloud,
     File,
@@ -74,27 +75,49 @@ export const FileUploadWithPreview = () => {
                 status: 'uploading'
             }
 
-            setFiles((prev) => [newFileItem, ...prev])
+            // Validate before uploading (the presign route validates again)
+            if (file.size > MAX_UPLOAD_BYTES || !ALLOWED_TYPES.includes(file.type)) {
+                setFiles((prev) => [
+                    { ...newFileItem, status: 'error', errorMessage: `${file.name}: type or size not allowed` },
+                    ...prev,
+                ])
+                return
+            }
 
-            // Simulate upload progress
-            let currentProgress = 0
-            const interval = setInterval(() => {
-                currentProgress += Math.floor(Math.random() * 25) + 15
-                if (currentProgress >= 100) {
-                    currentProgress = 100
-                    clearInterval(interval)
-                    setFiles((prev) =>
-                        prev.map((f) =>
-                            f.id === fileId ? { ...f, progress: 100, status: 'completed' } : f
-                        )
-                    )
-                } else {
-                    setFiles((prev) =>
-                        prev.map((f) => (f.id === fileId ? { ...f, progress: currentProgress } : f))
-                    )
-                }
-            }, 300)
+            setFiles((prev) => [newFileItem, ...prev])
+            startUpload(fileId, file)
         })
+    }
+
+    // Real upload: presign → PUT to storage with progress → complete.
+    // (Replaces the old setInterval that only simulated progress.)
+    const controllers = useRef(new Map<string, AbortController>())
+
+    const startUpload = (fileId: string, file: File) => {
+        const controller = new AbortController()
+        controllers.current.set(fileId, controller)
+        const update = (patch: Partial<UploadedFile>) =>
+            setFiles((prev) => prev.map((f) => (f.id === fileId ? { ...f, ...patch } : f)))
+
+        uploadFile(file, {
+            signal: controller.signal,
+            onProgress: (percent) => update({ progress: percent }),
+        })
+            .then(() => update({ progress: 100, status: 'completed' }))
+            .catch((error: unknown) => {
+                if (controller.signal.aborted) return // cancelled by the user
+                update({ status: 'error', errorMessage: error instanceof Error ? error.message : 'Upload failed' })
+            })
+            .finally(() => controllers.current.delete(fileId))
+    }
+
+    const cancelUpload = (id: string) => controllers.current.get(id)?.abort()
+
+    const retryUpload = (id: string) => {
+        const target = files.find((f) => f.id === id)
+        if (!target) return
+        setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: 'uploading', progress: 0, errorMessage: undefined } : f)))
+        startUpload(id, target.file)
     }
 
     const handleDrop = (e: React.DragEvent) => {
@@ -123,6 +146,7 @@ export const FileUploadWithPreview = () => {
     }
 
     const removeFile = (id: string) => {
+        cancelUpload(id) // removing an in-flight file also aborts its request
         setFiles((prev) => {
             const target = prev.find((f) => f.id === id)
             if (target?.previewUrl) {
@@ -265,19 +289,51 @@ export const FileUploadWithPreview = () => {
                                 {/* Status Icon & Action Buttons */}
                                 <div className="flex items-center space-x-2 flex-shrink-0">
                                     {file.status === 'uploading' && (
-                                        <span className="text-xs font-mono text-blue-600 dark:text-blue-400 font-semibold">
-                                            {file.progress}%
-                                        </span>
+                                        <>
+                                            {/* progressbar role → screen readers announce the percentage */}
+                                            <span
+                                                role="progressbar"
+                                                aria-valuenow={file.progress}
+                                                aria-valuemin={0}
+                                                aria-valuemax={100}
+                                                aria-label={`Uploading ${file.name}`}
+                                                className="text-xs font-mono text-blue-600 dark:text-blue-400 font-semibold"
+                                            >
+                                                {file.progress}%
+                                            </span>
+                                            <button
+                                                type="button"
+                                                onClick={() => cancelUpload(file.id)}
+                                                className="p-1.5 rounded-lg text-slate-400 hover:text-amber-500"
+                                                aria-label={`Cancel upload of ${file.name}`}
+                                            >
+                                                <X className="w-4 h-4" aria-hidden="true" />
+                                            </button>
+                                        </>
+                                    )}
+
+                                    {file.status === 'error' && (
+                                        <button
+                                            type="button"
+                                            onClick={() => retryUpload(file.id)}
+                                            className="p-1.5 rounded-lg text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                            aria-label={`Retry upload of ${file.name}: ${file.errorMessage ?? 'failed'}`}
+                                            title={file.errorMessage}
+                                        >
+                                            <RefreshCw className="w-4 h-4" aria-hidden="true" />
+                                        </button>
                                     )}
 
                                     {file.status === 'completed' && (
-                                        <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                                        <CheckCircle2 className="w-5 h-5 text-emerald-500" aria-label="Uploaded" />
                                     )}
 
                                     <button
+                                        type="button"
                                         onClick={() => removeFile(file.id)}
                                         className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                                         title="Remove file"
+                                        aria-label={`Remove ${file.name}`}
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </button>
