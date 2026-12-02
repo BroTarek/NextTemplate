@@ -20,14 +20,13 @@ Sentry.init({
   tracePropagationTargets: [/^\/api\/bff/, /^\/api\/auth/],
 
   // Session Replay: 10% of sessions, 100% of sessions with an error.
+  // The replay integration itself is NOT added here: it is added only after the
+  // user consents to "Session replays" (lib/privacy/effects.ts). Error reporting
+  // without replays runs under legitimate interest (security, keeping the service
+  // working) and contains no recordings of what users see or type.
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
-  integrations: [
-    Sentry.replayIntegration({
-      maskAllText: true, // GDPR: never record what users type or read
-      blockAllMedia: true,
-    }),
-  ],
+  sendDefaultPii: false,
 
   // Drop noise that is not a bug in our code.
   ignoreErrors: [

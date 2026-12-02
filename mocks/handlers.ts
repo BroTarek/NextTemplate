@@ -153,6 +153,22 @@ export const handlers = [
     return ok(items.slice(0, pageSize), { page: 1, pageSize, totalCount: items.length, totalPages: Math.ceil(items.length / pageSize) });
   }),
 
+  // ── Data subject rights ─────────────────────────────────────────────────
+  http.get("*/me/export", () =>
+    HttpResponse.json({
+      exportedAt: new Date().toISOString(),
+      profile: users[0],
+      consentHistory: [{ analytics: true, replays: false, decidedAt: "2026-11-01T10:00:00Z" }],
+      auditEntriesAboutYou: audit.slice(0, 3),
+    }),
+  ),
+  http.delete("*/me", async ({ request }) => {
+    const { password } = (await request.json()) as { password: string };
+    return password === "wrong"
+      ? HttpResponse.json({ success: false, data: null, message: "Invalid password" }, { status: 401 })
+      : new HttpResponse(null, { status: 202 });
+  }),
+
   // ── Uploads ─────────────────────────────────────────────────────────────
   http.post("*/files/presign", () =>
     ok({ fileId: crypto.randomUUID(), uploadUrl: "https://storage.mock/upload", headers: {}, expiresAt: new Date(Date.now() + 300_000).toISOString() }),

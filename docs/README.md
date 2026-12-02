@@ -122,6 +122,43 @@ explain *why*, plus a short guide in `docs/`. Status after this branch: all item
 | CSV / Excel / PDF export | `lib/export/`, `components/export/ExportMenu.tsx` |
 | Charts and dashboards | `features/dashboard/charts/`, `app/[locale]/(dashboard)/dashboard` |
 
+## 15. Abuse protection
+| Item | Where |
+|---|---|
+| CAPTCHA (Cloudflare Turnstile) on login, register, forgot/reset password | `lib/security/turnstile.ts`, `components/security/Turnstile.tsx`, `lib/auth/actions.ts` |
+| Register / forgot / reset password flows (no account enumeration) | `app/[locale]/(auth)/{register,forgot-password,reset-password}` |
+| Trusted Types (report-only → enforce) | `lib/security/trusted-types.ts`, `proxy.ts`, `instrumentation-client.ts` |
+| Subresource Integrity for third-party scripts | `components/security/ExternalScript.tsx`, ESLint rule |
+| Guide | `docs/security.md` |
+
+## 16. SEO and sharing
+| Item | Where |
+|---|---|
+| `robots.ts`, `sitemap.ts` (hreflang alternates) | `app/robots.ts`, `app/sitemap.ts` |
+| canonical + hreflang + x-default, Open Graph, Twitter | `lib/seo/metadata.ts`, `app/[locale]/layout.tsx` |
+| Generated OG images (Arabic-capable) | `app/[locale]/opengraph-image.tsx` |
+| JSON-LD structured data | `components/seo/JsonLd.tsx` |
+| Guide | `docs/seo.md` |
+
+## 17. Code quality
+| Item | Where |
+|---|---|
+| Prettier (+ Tailwind class order), EditorConfig | `.prettierrc.json`, `.editorconfig` |
+| husky + lint-staged + commitlint | `.husky/`, `.lintstagedrc.mjs`, `commitlint.config.mjs` |
+| Strict TypeScript (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`…) | `tsconfig.json` |
+| Import boundaries + no server modules in client code | `eslint.config.mjs` (eslint-plugin-boundaries) |
+| Browser support policy | `package.json` → `browserslist`, `.unsupported-browser` notice |
+| Guide | `docs/code-quality.md` |
+
+## 18. Privacy and compliance
+| Item | Where |
+|---|---|
+| Granular consent (analytics vs replays) that really gates the tools | `lib/privacy/`, `components/privacy/ConsentManager.tsx` |
+| Download my data / delete my account | `/settings/privacy`, `app/api/me/export/route.ts`, `lib/privacy/actions.ts` |
+| Privacy policy, accessibility statement, footer links | `app/[locale]/(legal)/`, `components/legal/LegalFooter.tsx` |
+| PII kept out of logs | `lib/privacy/pii.ts` |
+| Guide (GDPR + Egypt PDPL) | `docs/privacy.md` |
+
 ## Not in this branch
 
 - **CI / GitHub Actions** (intentionally left out; see the CI list discussed separately).

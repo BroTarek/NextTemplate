@@ -10,6 +10,7 @@ import { getFlags } from "@/lib/flags/server";
 import { getCurrentTenant } from "@/lib/tenant/server";
 import { TimeZoneSync } from "@/components/i18n/TimeZoneSync";
 import { SkipLink } from "@/components/a11y/SkipLink";
+import { LegalFooter } from "@/components/legal/LegalFooter";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -66,6 +67,7 @@ async function RequestScopedProviders({ children }: { children: React.ReactNode 
   return (
     <Providers session={session} flags={flags} tenant={tenant} nonce={h.get("x-nonce") ?? undefined}>
       {children}
+      <LegalFooter />
     </Providers>
   );
 }

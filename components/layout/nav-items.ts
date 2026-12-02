@@ -19,4 +19,5 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/fields", labelKey: "fields", icon: "🗂️", requires: { action: "view", resource: "fields" } },
   { href: "/audit", labelKey: "audit", icon: "🧾", requires: { action: "view", resource: "audit" }, flag: "auditLog" },
   { href: "/admin", labelKey: "admin", icon: "🛡️", requires: { action: "view", resource: "admin" } },
+  { href: "/settings/privacy", labelKey: "settings", icon: "⚙️" },
 ];

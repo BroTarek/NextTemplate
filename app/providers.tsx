@@ -13,6 +13,7 @@ import { Toaster } from "@/components/ui/toast";
 import { LiveAnnouncer } from "@/components/a11y/LiveAnnouncer";
 import { MSWProvider } from "@/components/dev/MSWProvider";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
+import { ConsentManager } from "@/components/privacy/ConsentManager";
 import { WebVitals } from "@/components/perf/WebVitals";
 import { RegisterServiceWorker } from "@/components/pwa/RegisterServiceWorker";
 import { FlagsProvider } from "@/lib/flags/FlagsProvider";
@@ -41,7 +42,7 @@ interface ProvidersProps {
  *   Query          server-state cache (one per tab; per request on the server)
  *   Nuqs           URL state
  *   Confirm        promise-based confirm dialog
- *   Analytics      consent, page views, identify
+ *   Analytics      page views, identify (sending is gated by ConsentManager)
  */
 export function Providers({ children, session, flags, tenant, nonce }: ProvidersProps) {
   const queryClient = getQueryClient();
@@ -59,6 +60,7 @@ export function Providers({ children, session, flags, tenant, nonce }: Providers
                       {children}
                       <GlobalErrorModal />
                       <Toaster />
+                      <ConsentManager />
                       <LiveAnnouncer />
                       <WebVitals />
                       <RegisterServiceWorker />

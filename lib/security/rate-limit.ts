@@ -95,6 +95,7 @@ export const limits = {
   login: { limit: 5, windowMs: 15 * 60_000 },     // 5 attempts / 15 min per IP
   register: { limit: 3, windowMs: 60 * 60_000 },   // 3 sign-ups / hour per IP
   forgotPassword: { limit: 3, windowMs: 60 * 60_000 }, // per IP AND per target email
+  dataExport: { limit: 1, windowMs: 10 * 60_000 },     // one export per 10 min per user
   mfa: { limit: 5, windowMs: 5 * 60_000 },
   formSubmit: { limit: 10, windowMs: 60_000 },
   upload: { limit: 20, windowMs: 60_000 },
