@@ -1,65 +1,79 @@
 import { defineConfig, devices } from "@playwright/test";
 
+export const STORAGE_STATE = "playwright/.auth/manager.json";
+
+/**
+ * Projects:
+ *   setup    logs in ONCE through the real UI and saves cookies to STORAGE_STATE
+ *   chromium / mobile   E2E journeys, start already signed in (no login per test)
+ *   a11y     axe scans of key pages, LTR and RTL
+ *   visual   screenshot comparisons (+ Percy in CI)
+ *
+ * FIXED from the previous config:
+ *   - testDir was ./tests/e2e, so `test:visual` (tests/visual) found 0 tests;
+ *   - 5 browsers × every test on each run was slow; full cross-browser runs now
+ *     belong to the nightly CI job (BROWSERS=all).
+ */
+const allBrowsers = process.env.BROWSERS === "all";
+
 export default defineConfig({
-  testDir: "./tests/e2e",
-  /* Maximum time one test can run for */
-  timeout: 30 * 1000,
-  expect: {
-    timeout: 5000,
-    toHaveScreenshot: {
-      maxDiffPixelRatio: 0.05, // 5% max difference tolerance
-    },
-  },
-  /* Run tests in files in parallel */
+  testDir: "./tests",
+  timeout: 30_000,
+  expect: { timeout: 5_000, toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
   fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use */
-  reporter: [["html"], ["list"]],
+  workers: process.env.CI ? 2 : undefined,
+  reporter: process.env.CI ? [["html", { open: "never" }], ["github"]] : [["html"], ["list"]],
 
   use: {
-    /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL || "http://localhost:3000",
-
-    /* Collect trace when retrying the failed test. */
+    baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL ?? "http://localhost:3000",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
+    locale: "en-US",
+    timezoneId: "Africa/Cairo",
   },
 
-  /* Configure projects for major browsers & viewports */
   projects: [
+    { name: "setup", testMatch: /e2e\/auth\.setup\.ts/ },
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      testMatch: /e2e\/.*\.spec\.ts/, testIgnore: /a11y\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], storageState: STORAGE_STATE },
+      dependencies: ["setup"],
     },
     {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
+      name: "mobile",
+      testMatch: /e2e\/.*\.spec\.ts/, testIgnore: /a11y\.spec\.ts/,
+      use: { ...devices["Pixel 7"], storageState: STORAGE_STATE },
+      dependencies: ["setup"],
+    },
+    ...(allBrowsers
+      ? [
+          { name: "firefox", testMatch: /e2e\/.*\.spec\.ts/, testIgnore: /a11y\.spec\.ts/, use: { ...devices["Desktop Firefox"], storageState: STORAGE_STATE }, dependencies: ["setup"] },
+          { name: "webkit", testMatch: /e2e\/.*\.spec\.ts/, testIgnore: /a11y\.spec\.ts/, use: { ...devices["Desktop Safari"], storageState: STORAGE_STATE }, dependencies: ["setup"] },
+        ]
+      : []),
+    {
+      name: "a11y",
+      testMatch: /e2e\/a11y\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], storageState: STORAGE_STATE },
+      dependencies: ["setup"],
     },
     {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
-    },
-    /* Mobile viewports */
-    {
-      name: "Mobile Chrome",
-      use: { ...devices["Pixel 5"] },
-    },
-    {
-      name: "Mobile Safari",
-      use: { ...devices["iPhone 12"] },
+      name: "visual",
+      testMatch: /visual\/.*\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], storageState: STORAGE_STATE },
+      dependencies: ["setup"],
     },
   ],
 
-  /* Run local dev server before starting the tests */
+  // The app runs against the MSW mock API: deterministic data, no backend needed.
   webServer: {
-    command: "npm run dev",
+    command: process.env.CI ? "npm run build && npm run start" : "npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
+    timeout: 180_000,
+    env: { NEXT_PUBLIC_API_MOCKING: "enabled" },
   },
 });
