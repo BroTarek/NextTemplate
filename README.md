@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NextTemplate: enterprise frontend notebook
 
-## Getting Started
+A Next.js 16 / React 19 / TypeScript notebook of the patterns an enterprise frontend needs,
+written against a separate **.NET API**. Each folder is a topic; every file explains *why*
+it is written the way it is.
 
-First, run the development server:
+**Start here: [docs/README.md](docs/README.md)**, the topic index (auth, forms, caching, i18n/RTL,
+accessibility, testing, observability, security, delivery…).
+
+## Run it (no backend needed)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run msw:init        # once: generates public/mockServiceWorker.js
+npm run dev             # http://localhost:3000, API mocked by MSW (.env.development)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Log in with any password:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Email | Role / behaviour |
+|---|---|
+| `admin@example.com` | admin (sees everything) |
+| `manager@example.com` | manager (users, audit, export) |
+| `viewer@example.com` | viewer (read-only) |
+| `mfa@example.com` | asks for an MFA code (`123456`) |
+| `locked@example.com` | wrong-password error |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Arabic (RTL): open any page under `/ar`, e.g. `/ar/users`.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | What it does |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm run typecheck` / `lint` | TypeScript, ESLint (incl. jsx-a11y and an RTL rule) |
+| `npm test` / `test:coverage` | Vitest unit, component and integration tests |
+| `npm run test:e2e` / `test:a11y` / `test:visual` | Playwright journeys, axe scans, screenshots |
+| `npm run storybook` | component catalogue with a11y checks, RTL and dark toolbars |
+| `npm run api:generate` | regenerate `lib/api/schema.d.ts` from the .NET OpenAPI spec |
+| `npm run analyze` | bundle treemaps |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 (App Router, Cache Components/PPR, proxy.ts) · React 19 + React Compiler ·
+TanStack Query/Table/Virtual · react-hook-form + Zod · next-intl · nuqs · Zustand ·
+Tailwind CSS 4 · Sentry · PostHog · MSW · Vitest · Playwright · Storybook.

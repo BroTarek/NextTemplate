@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { globalErrorNotifier } from './errorNotifier';
 import { ErrorWithAction } from './utils/getUserFriendlyError';
