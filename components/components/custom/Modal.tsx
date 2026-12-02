@@ -1,53 +1,43 @@
 "use client";
-import React, { ReactNode, RefObject, useEffect, useRef, useState } from "react";
+/**
+ * Legacy Modal API (isModalOpen / onClose / children), now accessible.
+ *
+ * What was wrong with the previous version:
+ *  - no role="dialog" / aria-modal / accessible name → screen readers did not
+ *    know a dialog opened;
+ *  - no Escape key and no focus trap → keyboard users could Tab behind it;
+ *  - focus was not returned to the button that opened it;
+ *  - the mousedown/touchstart listeners were added on every render and never
+ *    removed (memory leak + onClose firing many times);
+ *  - a console.log on every outside click.
+ *
+ * It now delegates to components/ui/dialog.tsx (native <dialog> + showModal()),
+ * which handles all of the above.
+ */
+import type { ReactNode } from "react";
+import { Dialog } from "@/components/ui/dialog";
 
-
-
-
-const useClickOutside = ({
-  onClose,
-  ModalRef,
-}: {
-  onClose: () => void;
-  ModalRef: RefObject<HTMLElement | null>;
-}) => {
-  useEffect(()=>{
-    const handleCloseOutside=(event:TouchEvent|MouseEvent)=>{
-
-        if (ModalRef.current && !ModalRef.current.contains(event.target as Node)){
-          console.log(!ModalRef.current.contains(event.target as Node))
-          onClose()
-        } 
-    }
-    
-    document.addEventListener("touchstart",handleCloseOutside)
-    document.addEventListener("mousedown",handleCloseOutside)
-    
-  },[ModalRef,onClose])
-    
-  
-};
 type ModalProps = {
   children: ReactNode;
   isModalOpen: boolean;
   onClose: () => void;
+  /** Accessible name announced when the modal opens. Required for a11y. */
+  title?: string;
 };
-const Modal = ({ children, isModalOpen, onClose }: ModalProps) => {
-  const ModalRef = useRef<HTMLDivElement>(null);
-  useClickOutside({ onClose, ModalRef });
-  return (
-    isModalOpen && (
-      <>
-        {/**the whole container */}
-        <div className="fixed top-0 bottom-0 start-0 end-0 flex justify-center bg-amber-950">
-          <div className="bg-amber-600 flex justify-center w-2xl" ref={ModalRef}>
-            <button onClick={()=>onClose()}>close modal</button>
-            {children}
-          </div>
-        </div>
-      </>
-    )
-  );
-};
+
+const Modal = ({ children, isModalOpen, onClose, title = "Dialog" }: ModalProps) => (
+  <Dialog
+    open={isModalOpen}
+    onClose={onClose}
+    title={title}
+    footer={
+      <button type="button" onClick={onClose} className="rounded-md border px-3 py-1.5 hover:bg-muted">
+        Close
+      </button>
+    }
+  >
+    {children}
+  </Dialog>
+);
 
 export default Modal;
