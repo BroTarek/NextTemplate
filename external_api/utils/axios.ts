@@ -132,6 +132,9 @@ apiClient.interceptors.response.use(
         }
 
         const domainError = !error.response ? analyzeNetworkError(error) : analyzeHttpError(error);
+        // Same ID the BFF/.NET logged: search it in Sentry, Loki and Serilog.
+        (domainError as { correlationId?: string }).correlationId =
+            (config?.headers?.[CORRELATION_HEADER] as string | undefined) ?? undefined;
 
         // 2. Retry with backoff: only transient errors, only idempotent requests.
         if (config && isIdempotent(config)) {

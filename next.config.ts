@@ -43,6 +43,17 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "via.assets.so", pathname: "/**" }],
   },
 
+  // ── Observability ─────────────────────────────────────────────────────────
+  // Product analytics through our own domain so ad-blockers don't drop events
+  // (lib/analytics uses api_host "/ingest").
+  async rewrites() {
+    return [
+      { source: "/ingest/static/:path*", destination: "https://eu-assets.i.posthog.com/static/:path*" },
+      { source: "/ingest/:path*", destination: "https://eu.i.posthog.com/:path*" },
+    ];
+  },
+  skipTrailingSlashRedirect: true, // required by PostHog's API paths
+
   // ── Security ──────────────────────────────────────────────────────────────
   poweredByHeader: false,
   async headers() {

@@ -21,6 +21,7 @@ function reportToSentry(error: unknown, kind: 'query' | 'mutation', key?: unknow
             errorType: error instanceof Error ? error.name : 'unknown',
             ...(error instanceof HttpError ? { status: String(error.status) } : {}),
             ...(error instanceof NetworkError ? { networkError: error.type } : {}),
+            correlation_id: (error as { correlationId?: string }).correlationId,
         },
         extra: {
             queryKey: key,

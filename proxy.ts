@@ -126,6 +126,6 @@ export const config = {
   matcher: [
     // Everything except API routes, Next internals, the service worker,
     // static files and the Sentry tunnel.
-    "/((?!api|monitoring|_next/static|_next/image|_vercel|sw\\.js|mockServiceWorker\\.js|manifest\\.webmanifest|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)",
+    "/((?!api|monitoring|ingest|_next/static|_next/image|_vercel|sw\\.js|mockServiceWorker\\.js|manifest\\.webmanifest|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)",
   ],
 };
