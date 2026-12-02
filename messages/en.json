@@ -47,7 +47,28 @@
     "verify": "Verify",
     "mfaInvalid": "That code is not valid. Check your app and try again.",
     "sessionExpired": "Your session expired. Please sign in again.",
-    "ssoFailed": "Single sign-on failed. Please try again."
+    "ssoFailed": "Single sign-on failed. Please try again.",
+    "registerTitle": "Create your account",
+    "name": "Full name",
+    "confirmPassword": "Confirm password",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating account…",
+    "haveAccount": "Already have an account? Sign in",
+    "noAccount": "New here? Create an account",
+    "forgotPassword": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotDescription": "Enter your email and we'll send you a link to choose a new password.",
+    "sendResetLink": "Send reset link",
+    "resetLinkSent": "If an account exists for that email, we've sent a reset link. Check your inbox.",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "resetPassword": "Change password",
+    "resetDone": "Password changed. You can sign in now.",
+    "resetInvalid": "This reset link is invalid or has expired.",
+    "passwordsDontMatch": "Passwords don't match.",
+    "passwordRules": "At least 12 characters. A passphrase of several words is easiest to remember.",
+    "captchaFailed": "We couldn't verify that you're human. Please try again.",
+    "captchaLabel": "Security check"
   },
   "Users": {
     "title": "Users",
@@ -115,5 +136,37 @@
   "Offline": {
     "title": "You're offline",
     "body": "This page isn't available offline. Reconnect and try again."
+  },
+  "Privacy": {
+    "bannerTitle": "Your privacy",
+    "bannerBody": "We use necessary cookies to run the app. With your permission we also use analytics and session replays to improve it. You can change this at any time.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "customize": "Customize",
+    "save": "Save choices",
+    "necessary": "Strictly necessary",
+    "necessaryDesc": "Sign-in, security and language. Always on.",
+    "analytics": "Analytics",
+    "analyticsDesc": "Anonymous usage statistics (PostHog).",
+    "replays": "Session replays",
+    "replaysDesc": "Masked recordings of sessions with errors, to reproduce bugs (Sentry, PostHog).",
+    "settingsTitle": "Privacy and data",
+    "downloadTitle": "Download your data",
+    "downloadBody": "Get a copy of your personal data in a machine-readable format (JSON).",
+    "downloadButton": "Download my data",
+    "downloadPreparing": "Preparing your download…",
+    "deleteTitle": "Delete your account",
+    "deleteBody": "Your account is deactivated immediately and permanently deleted after 30 days. Signing in during that time cancels the deletion.",
+    "deleteButton": "Delete my account",
+    "deleteConfirmTitle": "Delete your account?",
+    "deleteConfirmBody": "Type your email and password to confirm.",
+    "deleteScheduled": "Your account is scheduled for deletion.",
+    "cookieSettings": "Cookie settings",
+    "consentUpdated": "Your privacy choices were saved."
+  },
+  "Legal": {
+    "privacyPolicy": "Privacy policy",
+    "accessibilityStatement": "Accessibility statement",
+    "lastUpdated": "Last updated {date}"
   }
 }

@@ -4,6 +4,8 @@ import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { loginAction } from "@/lib/auth/actions";
 import type { AuthFormState } from "@/lib/auth/types";
+import { Link } from "@/i18n/navigation";
+import { Turnstile } from "@/components/security/Turnstile";
 
 /**
  * Progressive enhancement: a real <form action={serverAction}>, so it works
@@ -53,6 +55,13 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
           {passwordError && <p id="password-error" className="text-sm text-destructive">{passwordError}</p>}
         </div>
 
+        <Link href="/forgot-password" className="block text-end text-sm underline-offset-4 hover:underline">
+          {t("forgotPassword")}
+        </Link>
+
+        {/* Bot check; a fresh token after every submission (resetKey) */}
+        <Turnstile action="login" resetKey={state} />
+
         {/* role="alert" announces the error to screen readers immediately */}
         {state?.error && (
           <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
@@ -82,6 +91,10 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
       >
         {t("signInWithMicrosoft")}
       </a>
+
+      <Link href="/register" className="block text-center text-sm underline-offset-4 hover:underline">
+        {t("noAccount")}
+      </Link>
     </div>
   );
 }

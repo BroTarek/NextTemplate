@@ -39,6 +39,8 @@ export function buildCsp({ nonce, isDev, sentryReportUri, apiOrigin }: CspOption
       "'self'",
       `'nonce-${nonce}'`,
       "'strict-dynamic'",
+      // Fallback allow-list for browsers without 'strict-dynamic' (ignored by modern ones).
+      "https://challenges.cloudflare.com",
       // React dev tools / fast refresh need eval in development only.
       ...(isDev ? ["'unsafe-eval'"] : []),
     ],
@@ -56,7 +58,7 @@ export function buildCsp({ nonce, isDev, sentryReportUri, apiOrigin }: CspOption
     ],
     "media-src": ["'self'", "blob:"],
     "worker-src": ["'self'", "blob:"], // service worker (PWA) + MSW
-    "frame-src": ["'self'", "blob:"], // PDF viewer
+    "frame-src": ["'self'", "blob:", "https://challenges.cloudflare.com"], // PDF viewer, Turnstile
     "frame-ancestors": ["'none'"], // replaces X-Frame-Options: DENY
     "form-action": ["'self'"],
     "base-uri": ["'self'"],

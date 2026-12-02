@@ -47,7 +47,28 @@
     "verify": "Vérifier",
     "mfaInvalid": "Ce code n'est pas valide.",
     "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
-    "ssoFailed": "L'authentification unique a échoué."
+    "ssoFailed": "L'authentification unique a échoué.",
+    "registerTitle": "Créer votre compte",
+    "name": "Nom complet",
+    "confirmPassword": "Confirmer le mot de passe",
+    "createAccount": "Créer le compte",
+    "creatingAccount": "Création du compte…",
+    "haveAccount": "Déjà un compte ? Connectez-vous",
+    "noAccount": "Nouveau ? Créez un compte",
+    "forgotPassword": "Mot de passe oublié ?",
+    "forgotTitle": "Réinitialiser votre mot de passe",
+    "forgotDescription": "Saisissez votre e-mail et nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "sendResetLink": "Envoyer le lien",
+    "resetLinkSent": "Si un compte existe pour cet e-mail, nous avons envoyé un lien de réinitialisation.",
+    "resetTitle": "Choisissez un nouveau mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "resetPassword": "Changer le mot de passe",
+    "resetDone": "Mot de passe modifié. Vous pouvez vous connecter.",
+    "resetInvalid": "Ce lien est invalide ou a expiré.",
+    "passwordsDontMatch": "Les mots de passe ne correspondent pas.",
+    "passwordRules": "Au moins 12 caractères. Une phrase de plusieurs mots est plus facile à retenir.",
+    "captchaFailed": "Nous n'avons pas pu vérifier que vous êtes humain. Réessayez.",
+    "captchaLabel": "Contrôle de sécurité"
   },
   "Users": {
     "title": "Utilisateurs",
@@ -115,5 +136,37 @@
   "Offline": {
     "title": "Vous êtes hors ligne",
     "body": "Cette page n'est pas disponible hors ligne."
+  },
+  "Privacy": {
+    "bannerTitle": "Votre vie privée",
+    "bannerBody": "Nous utilisons des cookies nécessaires au fonctionnement de l'application. Avec votre accord, nous utilisons aussi des statistiques et des enregistrements de session. Vous pouvez changer d'avis à tout moment.",
+    "acceptAll": "Tout accepter",
+    "rejectAll": "Tout refuser",
+    "customize": "Personnaliser",
+    "save": "Enregistrer",
+    "necessary": "Strictement nécessaires",
+    "necessaryDesc": "Connexion, sécurité et langue. Toujours actifs.",
+    "analytics": "Statistiques",
+    "analyticsDesc": "Statistiques d'utilisation anonymes (PostHog).",
+    "replays": "Enregistrements de session",
+    "replaysDesc": "Enregistrements masqués des sessions avec erreurs (Sentry, PostHog).",
+    "settingsTitle": "Confidentialité et données",
+    "downloadTitle": "Télécharger vos données",
+    "downloadBody": "Obtenez une copie de vos données personnelles au format JSON.",
+    "downloadButton": "Télécharger mes données",
+    "downloadPreparing": "Préparation du téléchargement…",
+    "deleteTitle": "Supprimer votre compte",
+    "deleteBody": "Votre compte est désactivé immédiatement et supprimé définitivement après 30 jours. Une connexion pendant ce délai annule la suppression.",
+    "deleteButton": "Supprimer mon compte",
+    "deleteConfirmTitle": "Supprimer votre compte ?",
+    "deleteConfirmBody": "Saisissez votre e-mail et votre mot de passe pour confirmer.",
+    "deleteScheduled": "La suppression de votre compte est programmée.",
+    "cookieSettings": "Paramètres des cookies",
+    "consentUpdated": "Vos choix ont été enregistrés."
+  },
+  "Legal": {
+    "privacyPolicy": "Politique de confidentialité",
+    "accessibilityStatement": "Déclaration d'accessibilité",
+    "lastUpdated": "Dernière mise à jour : {date}"
   }
 }

@@ -32,6 +32,7 @@ import {
 import { verifyAccessToken } from "@/lib/auth/jwt";
 import { hasRole } from "@/lib/authz/rbac";
 import { buildCsp, generateNonce } from "@/lib/security/csp";
+import { trustedTypesCspDirectives } from "@/lib/security/trusted-types";
 import { CORRELATION_HEADER, newCorrelationId, sanitizeCorrelationId } from "@/lib/observability/correlation";
 import { resolveTenant, TENANT_HEADER } from "@/lib/tenant/resolve";
 
@@ -72,6 +73,11 @@ export async function proxy(request: NextRequest) {
 
   const finalize = (response: NextResponse) => {
     response.headers.set("content-security-policy", csp);
+    // Trusted Types: report violations first, enforce later (lib/security/trusted-types.ts).
+    response.headers.set(
+      "content-security-policy-report-only",
+      trustedTypesCspDirectives(process.env.SENTRY_CSP_REPORT_URI),
+    );
     response.headers.set(CORRELATION_HEADER, correlationId);
     return response;
   };

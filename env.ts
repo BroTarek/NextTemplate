@@ -37,6 +37,13 @@ export const env = createEnv({
     SENTRY_ORG: z.string().optional(),
     SENTRY_PROJECT: z.string().optional(),
 
+    // Bot protection (Cloudflare Turnstile)
+    TURNSTILE_SECRET_KEY: z.string().optional(),
+    TURNSTILE_EXPECTED_HOSTNAMES: z.string().optional(), // "app.example.com,acme.app.example.com"
+
+    // Privacy: salt for pseudonymising emails in logs (lib/privacy/pii.ts)
+    LOG_PSEUDONYM_SALT: z.string().min(16).optional(),
+
     // Feature flags (JSON served by a flags service or a static file)
     FLAGS_URL: z.url().optional(),
 
@@ -52,6 +59,7 @@ export const env = createEnv({
     NEXT_PUBLIC_POSTHOG_HOST: z.url().default("https://eu.i.posthog.com"),
     NEXT_PUBLIC_API_MOCKING: z.enum(["enabled", "disabled"]).default("disabled"),
     NEXT_PUBLIC_ROOT_DOMAIN: z.string().default("localhost:3000"),
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().optional(),
   },
   // Client variables must be listed explicitly so Next.js can inline them.
   experimental__runtimeEnv: {
@@ -62,6 +70,7 @@ export const env = createEnv({
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
     NEXT_PUBLIC_API_MOCKING: process.env.NEXT_PUBLIC_API_MOCKING,
     NEXT_PUBLIC_ROOT_DOMAIN: process.env.NEXT_PUBLIC_ROOT_DOMAIN,
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
   },
   // Allow `SKIP_ENV_VALIDATION=1 docker build` where env vars arrive at runtime.
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,

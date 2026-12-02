@@ -47,7 +47,28 @@
     "verify": "Verificar",
     "mfaInvalid": "El código no es válido.",
     "sessionExpired": "Tu sesión ha caducado. Inicia sesión de nuevo.",
-    "ssoFailed": "El inicio de sesión único falló."
+    "ssoFailed": "El inicio de sesión único falló.",
+    "registerTitle": "Crea tu cuenta",
+    "name": "Nombre completo",
+    "confirmPassword": "Confirmar contraseña",
+    "createAccount": "Crear cuenta",
+    "creatingAccount": "Creando cuenta…",
+    "haveAccount": "¿Ya tienes cuenta? Inicia sesión",
+    "noAccount": "¿Eres nuevo? Crea una cuenta",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "forgotTitle": "Restablecer contraseña",
+    "forgotDescription": "Introduce tu correo y te enviaremos un enlace para elegir una nueva contraseña.",
+    "sendResetLink": "Enviar enlace",
+    "resetLinkSent": "Si existe una cuenta con ese correo, hemos enviado un enlace de restablecimiento.",
+    "resetTitle": "Elige una nueva contraseña",
+    "newPassword": "Nueva contraseña",
+    "resetPassword": "Cambiar contraseña",
+    "resetDone": "Contraseña cambiada. Ya puedes iniciar sesión.",
+    "resetInvalid": "El enlace no es válido o ha caducado.",
+    "passwordsDontMatch": "Las contraseñas no coinciden.",
+    "passwordRules": "Al menos 12 caracteres. Una frase de varias palabras es más fácil de recordar.",
+    "captchaFailed": "No pudimos verificar que eres humano. Inténtalo de nuevo.",
+    "captchaLabel": "Control de seguridad"
   },
   "Users": {
     "title": "Usuarios",
@@ -115,5 +136,37 @@
   "Offline": {
     "title": "Sin conexión",
     "body": "Esta página no está disponible sin conexión."
+  },
+  "Privacy": {
+    "bannerTitle": "Tu privacidad",
+    "bannerBody": "Usamos cookies necesarias para que la aplicación funcione. Con tu permiso también usamos analítica y grabaciones de sesión. Puedes cambiarlo cuando quieras.",
+    "acceptAll": "Aceptar todo",
+    "rejectAll": "Rechazar todo",
+    "customize": "Personalizar",
+    "save": "Guardar",
+    "necessary": "Estrictamente necesarias",
+    "necessaryDesc": "Inicio de sesión, seguridad e idioma. Siempre activas.",
+    "analytics": "Analítica",
+    "analyticsDesc": "Estadísticas de uso anónimas (PostHog).",
+    "replays": "Grabaciones de sesión",
+    "replaysDesc": "Grabaciones enmascaradas de sesiones con errores (Sentry, PostHog).",
+    "settingsTitle": "Privacidad y datos",
+    "downloadTitle": "Descargar tus datos",
+    "downloadBody": "Obtén una copia de tus datos personales en formato JSON.",
+    "downloadButton": "Descargar mis datos",
+    "downloadPreparing": "Preparando la descarga…",
+    "deleteTitle": "Eliminar tu cuenta",
+    "deleteBody": "Tu cuenta se desactiva de inmediato y se elimina definitivamente a los 30 días. Iniciar sesión en ese plazo cancela la eliminación.",
+    "deleteButton": "Eliminar mi cuenta",
+    "deleteConfirmTitle": "¿Eliminar tu cuenta?",
+    "deleteConfirmBody": "Escribe tu correo y contraseña para confirmar.",
+    "deleteScheduled": "La eliminación de tu cuenta está programada.",
+    "cookieSettings": "Configuración de cookies",
+    "consentUpdated": "Tus preferencias se han guardado."
+  },
+  "Legal": {
+    "privacyPolicy": "Política de privacidad",
+    "accessibilityStatement": "Declaración de accesibilidad",
+    "lastUpdated": "Última actualización: {date}"
   }
 }

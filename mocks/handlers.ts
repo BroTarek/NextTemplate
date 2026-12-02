@@ -69,6 +69,28 @@ export const handlers = [
     return email ? ok(await mockTokens(email)) : HttpResponse.json({ success: false, data: null }, { status: 401 });
   }),
   http.post("*/auth/logout", () => new HttpResponse(null, { status: 204 })),
+  http.post("*/auth/register", async ({ request }) => {
+    const { email } = (await request.json()) as { email: string };
+    if (users.some((u) => u.email === email) || email === "taken@example.com") {
+      return validation({ Email: ["An account with this email already exists."] });
+    }
+    return ok(await mockTokens(email), undefined, 201);
+  }),
+  // Always 204, whether or not the email exists (no account enumeration).
+  http.post("*/auth/forgot-password", async () => (await delay(400), new HttpResponse(null, { status: 204 }))),
+  http.post("*/auth/reset-password", async ({ request }) => {
+    const { token } = (await request.json()) as { token: string };
+    return token === "expired-token-123"
+      ? HttpResponse.json({ success: false, data: null, message: "Token expired" }, { status: 410 })
+      : new HttpResponse(null, { status: 204 });
+  }),
+
+  // ── Cloudflare Turnstile siteverify (token "fail" simulates a bot) ──────
+  http.post("https://challenges.cloudflare.com/turnstile/v0/siteverify", async ({ request }) => {
+    const form = new URLSearchParams(await request.text());
+    const passed = form.get("response") !== "fail";
+    return HttpResponse.json({ success: passed, "error-codes": passed ? [] : ["invalid-input-response"] });
+  }),
 
   // ── Users (server-side filter/sort/paginate, like the real API) ─────────
   http.get("*/users", async ({ request }) => {

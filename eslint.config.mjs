@@ -29,6 +29,12 @@ const eslintConfig = defineConfig([
           selector: "JSXAttribute[name.name='className'] Literal[value=/(^|\\s)-?(ml|mr|pl|pr)-\\d|(^|\\s)(left|right)-\\d|text-(left|right)(\\s|$)/]",
           message: "Use logical classes (ms-/me-/ps-/pe-/start-/end-/text-start) so the layout mirrors in RTL.",
         },
+        {
+          // Subresource Integrity: third-party scripts must be pinned (components/security/ExternalScript.tsx).
+          selector:
+            "JSXOpeningElement[name.name=/^(script|Script)$/]:has(JSXAttribute[name.name='src'][value.value=/^(https?:)?\\/\\//]):not(:has(JSXAttribute[name.name='integrity']))",
+          message: "Third-party <script> without `integrity`: use <ExternalScript> with an SRI hash and a pinned version.",
+        },
       ],
     },
   },

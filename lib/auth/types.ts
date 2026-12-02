@@ -27,6 +27,8 @@ export type LoginResult =
 /** Shape returned by login/MFA server actions to useActionState */
 export interface AuthFormState {
   error?: string;
+  /** Neutral confirmation (e.g. "if an account exists, we sent a link") */
+  success?: string;
   fieldErrors?: Record<string, string[]>;
   /** Echo back non-secret values so the form keeps them after an error */
   values?: { email?: string };

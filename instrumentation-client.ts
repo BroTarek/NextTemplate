@@ -4,6 +4,10 @@
  * Runs once, before React hydrates.
  */
 import * as Sentry from "@sentry/nextjs";
+import { registerTrustedTypesPolicy } from "@/lib/security/trusted-types";
+
+// First thing in the browser: every later DOM sink goes through the policy.
+registerTrustedTypesPolicy();
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,

@@ -51,7 +51,7 @@ export const PROTECTED_ROUTES: { prefix: string; role: "viewer" | "editor" | "ma
 ];
 
 /** Pages only for signed-out visitors. */
-export const GUEST_ONLY_ROUTES = ["/login", "/mfa"];
+export const GUEST_ONLY_ROUTES = ["/login", "/mfa", "/register", "/forgot-password", "/reset-password"];
 
 export const LOGIN_PATH = "/login";
 export const DEFAULT_REDIRECT = "/dashboard";

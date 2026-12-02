@@ -13,7 +13,13 @@ export default async function LoginPage({ searchParams }: PageProps<"/[locale]/l
   const t = await getTranslations("Auth");
 
   const notice =
-    reason === "expired" ? t("sessionExpired") : reason === "sso" ? t("ssoFailed") : undefined;
+    reason === "expired"
+      ? t("sessionExpired")
+      : reason === "sso"
+        ? t("ssoFailed")
+        : reason === "reset"
+          ? t("resetDone")
+          : undefined;
 
   return (
     <main id="main" className="mx-auto flex min-h-[80vh] w-full max-w-sm flex-col justify-center gap-6 p-6">
