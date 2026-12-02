@@ -1,5 +1,5 @@
 import { setupServer } from "msw/node";
 import { handlers } from "./handlers";
 
-// Configure Mock Service Worker server for Node.js (Jest) test environment
+/** MSW for Node: Vitest (tests/setup.ts) and server-side code during local development. */
 export const server = setupServer(...handlers);
