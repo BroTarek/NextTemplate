@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
-import { useTranslation } from '@/context/LanguageContext'
-import { Locale } from '@/dictionaries'
+import { useTranslation } from '@/components/context/LanguageContext'
+import { Locale } from '@/components/dictionaries'
 import { Globe, Check, ChevronDown } from 'lucide-react'
 
 interface LanguageOption {
@@ -56,7 +56,7 @@ export const LanguageSwitcher: React.FC = () => {
       {isOpen && (
         <div
           className={`absolute ${
-            dir === 'rtl' ? 'left-0' : 'right-0'
+            dir === 'rtl' ? 'start-0' : 'end-0'
           } mt-2 w-48 bg-slate-900/95 border border-slate-800 rounded-xl shadow-2xl py-1.5 z-50 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100`}
         >
           <div className="px-3 py-1.5 text-[11px] font-semibold text-slate-400 border-b border-slate-800/80 uppercase tracking-wider">
@@ -80,7 +80,7 @@ export const LanguageSwitcher: React.FC = () => {
               >
                 <div className="flex items-center gap-2.5">
                   <span className="text-base">{lang.flag}</span>
-                  <div className="flex flex-col items-start text-left">
+                  <div className="flex flex-col items-start text-start">
                     <span>{lang.nativeName}</span>
                     {lang.code === 'ar' && (
                       <span className="text-[10px] text-indigo-400 font-mono">RTL Layout</span>

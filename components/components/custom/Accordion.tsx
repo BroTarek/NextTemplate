@@ -35,7 +35,7 @@ const Accordion = () => {
                         type="button"
                         onClick={() => toggleAccordion(accordion.id)}
                         aria-expanded={accordion.isVisible}
-                        className="w-full text-left font-bold text-lg cursor-pointer flex justify-between items-center"
+                        className="w-full text-start font-bold text-lg cursor-pointer flex justify-between items-center"
                     >
                         <span>{accordion.title}</span>
                         <span>{accordion.isVisible ? '−' : '+'}</span>

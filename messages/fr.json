@@ -1,0 +1,119 @@
+{
+  "Common": {
+    "appName": "Next Template",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "export": "Exporter",
+    "noResults": "Aucun résultat.",
+    "skipToContent": "Aller au contenu principal",
+    "offline": "Vous êtes hors ligne. Les modifications seront synchronisées à la reconnexion.",
+    "backOnline": "Vous êtes de nouveau en ligne."
+  },
+  "Nav": {
+    "home": "Accueil",
+    "dashboard": "Tableau de bord",
+    "users": "Utilisateurs",
+    "fields": "Domaines",
+    "audit": "Journal d'audit",
+    "admin": "Administration",
+    "settings": "Paramètres",
+    "logout": "Se déconnecter",
+    "commandPalette": "Rechercher ou aller à… (Ctrl K)",
+    "toggleTheme": "Changer de thème",
+    "language": "Langue",
+    "openMenu": "Ouvrir la navigation",
+    "closeMenu": "Fermer la navigation",
+    "breadcrumb": "Fil d'Ariane"
+  },
+  "Auth": {
+    "signInTitle": "Connectez-vous à votre compte",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "signingIn": "Connexion…",
+    "signInWithMicrosoft": "Se connecter avec Microsoft",
+    "or": "ou",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "tooManyAttempts": "Trop de tentatives. Réessayez dans {minutes, plural, one {# minute} other {# minutes}}.",
+    "mfaTitle": "Vérification en deux étapes",
+    "mfaDescription": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "mfaCode": "Code de vérification",
+    "verify": "Vérifier",
+    "mfaInvalid": "Ce code n'est pas valide.",
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "ssoFailed": "L'authentification unique a échoué."
+  },
+  "Users": {
+    "title": "Utilisateurs",
+    "count": "{count, plural, =0 {Aucun utilisateur} one {# utilisateur} other {# utilisateurs}}",
+    "selected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+    "searchPlaceholder": "Rechercher par nom ou e-mail…",
+    "name": "Nom",
+    "email": "E-mail",
+    "role": "Rôle",
+    "createdAt": "Inscrit le",
+    "lastSeen": "Vu {when}",
+    "allRoles": "Tous les rôles",
+    "deleteConfirmTitle": "Supprimer {name} ?",
+    "deleteConfirmBody": "Cette action supprime définitivement l'utilisateur et ses données.",
+    "deleted": "{name} a été supprimé.",
+    "undo": "Annuler",
+    "favorite": "Ajouter aux favoris",
+    "unfavorite": "Retirer des favoris",
+    "loadMore": "Charger plus",
+    "endOfList": "Vous êtes arrivé à la fin de la liste."
+  },
+  "Dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bon retour, {name}",
+    "revenue": "Chiffre d'affaires",
+    "activeUsers": "Utilisateurs actifs",
+    "signupsByRole": "Inscriptions par rôle",
+    "revenueTrend": "Chiffre d'affaires sur 12 mois",
+    "recentActivity": "Activité récente",
+    "updatedAt": "Mis à jour {time}"
+  },
+  "Audit": {
+    "title": "Journal d'audit",
+    "created": "{actor} a créé {entity}",
+    "updated": "{actor} a modifié {entity}",
+    "deleted": "{actor} a supprimé {entity}",
+    "login": "{actor} s'est connecté",
+    "field": "Champ",
+    "before": "Avant",
+    "after": "Après",
+    "changes": "{count, plural, one {# modification} other {# modifications}}",
+    "filterByActor": "Filtrer par utilisateur",
+    "empty": "Aucune activité enregistrée."
+  },
+  "Upload": {
+    "dropHere": "Déposez des fichiers ici ou cliquez pour parcourir",
+    "uploading": "Envoi… {percent} %",
+    "done": "Envoyé",
+    "failed": "Échec de l'envoi",
+    "tooLarge": "{name} dépasse {max}.",
+    "cancel": "Annuler l'envoi"
+  },
+  "Errors": {
+    "forbiddenTitle": "Vous n'avez pas accès à cette page",
+    "forbiddenBody": "Contactez un administrateur si nécessaire.",
+    "sectionFailed": "Cette section n'a pas pu être chargée.",
+    "unauthorizedTitle": "Veuillez vous connecter"
+  },
+  "Fields": {
+    "title": "Domaines métier",
+    "name": "Nom du domaine",
+    "create": "Créer un domaine",
+    "created": "Domaine « {name} » créé."
+  },
+  "Offline": {
+    "title": "Vous êtes hors ligne",
+    "body": "Cette page n'est pas disponible hors ligne."
+  }
+}

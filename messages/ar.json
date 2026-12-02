@@ -1,0 +1,119 @@
+{
+  "Common": {
+    "appName": "نموذج نكست",
+    "loading": "جارٍ التحميل…",
+    "retry": "حاول مرة أخرى",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "delete": "حذف",
+    "close": "إغلاق",
+    "search": "بحث",
+    "export": "تصدير",
+    "noResults": "لا توجد نتائج.",
+    "skipToContent": "انتقل إلى المحتوى الرئيسي",
+    "offline": "أنت غير متصل. ستتم مزامنة التغييرات عند عودة الاتصال.",
+    "backOnline": "عاد الاتصال بالإنترنت."
+  },
+  "Nav": {
+    "home": "الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "users": "المستخدمون",
+    "fields": "المجالات",
+    "audit": "سجل التدقيق",
+    "admin": "الإدارة",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج",
+    "commandPalette": "ابحث أو انتقل إلى… (Ctrl K)",
+    "toggleTheme": "تبديل المظهر",
+    "language": "اللغة",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "breadcrumb": "مسار التنقل"
+  },
+  "Auth": {
+    "signInTitle": "تسجيل الدخول إلى حسابك",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "signIn": "تسجيل الدخول",
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "signInWithMicrosoft": "تسجيل الدخول باستخدام مايكروسوفت",
+    "or": "أو",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "tooManyAttempts": "محاولات كثيرة جدًا. حاول مرة أخرى بعد {minutes, plural, one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
+    "mfaTitle": "التحقق بخطوتين",
+    "mfaDescription": "أدخل الرمز المكوّن من ٦ أرقام من تطبيق المصادقة.",
+    "mfaCode": "رمز التحقق",
+    "verify": "تحقق",
+    "mfaInvalid": "الرمز غير صحيح. تحقق من التطبيق وحاول مرة أخرى.",
+    "sessionExpired": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "ssoFailed": "فشل تسجيل الدخول الموحد. حاول مرة أخرى."
+  },
+  "Users": {
+    "title": "المستخدمون",
+    "count": "{count, plural, =0 {لا يوجد مستخدمون} one {مستخدم واحد} two {مستخدمان} few {# مستخدمين} many {# مستخدمًا} other {# مستخدم}}",
+    "selected": "{count, plural, one {عنصر واحد محدد} two {عنصران محددان} few {# عناصر محددة} many {# عنصرًا محددًا} other {# عنصر محدد}}",
+    "searchPlaceholder": "ابحث بالاسم أو البريد الإلكتروني…",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "role": "الدور",
+    "createdAt": "تاريخ الانضمام",
+    "lastSeen": "آخر ظهور {when}",
+    "allRoles": "كل الأدوار",
+    "deleteConfirmTitle": "حذف {name}؟",
+    "deleteConfirmBody": "سيؤدي هذا إلى حذف المستخدم وبياناته نهائيًا.",
+    "deleted": "تم حذف {name}.",
+    "undo": "تراجع",
+    "favorite": "إضافة إلى المفضلة",
+    "unfavorite": "إزالة من المفضلة",
+    "loadMore": "تحميل المزيد",
+    "endOfList": "لقد وصلت إلى نهاية القائمة."
+  },
+  "Dashboard": {
+    "title": "لوحة التحكم",
+    "welcome": "مرحبًا بعودتك يا {name}",
+    "revenue": "الإيرادات",
+    "activeUsers": "المستخدمون النشطون",
+    "signupsByRole": "التسجيلات حسب الدور",
+    "revenueTrend": "الإيرادات خلال آخر ١٢ شهرًا",
+    "recentActivity": "النشاط الأخير",
+    "updatedAt": "آخر تحديث {time}"
+  },
+  "Audit": {
+    "title": "سجل التدقيق",
+    "created": "أنشأ {actor} {entity}",
+    "updated": "حدّث {actor} {entity}",
+    "deleted": "حذف {actor} {entity}",
+    "login": "سجّل {actor} الدخول",
+    "field": "الحقل",
+    "before": "قبل",
+    "after": "بعد",
+    "changes": "{count, plural, one {تغيير واحد} two {تغييران} few {# تغييرات} many {# تغييرًا} other {# تغيير}}",
+    "filterByActor": "التصفية حسب المستخدم",
+    "empty": "لم يُسجَّل أي نشاط بعد."
+  },
+  "Upload": {
+    "dropHere": "اسحب الملفات هنا أو انقر للاختيار",
+    "uploading": "جارٍ الرفع… {percent}٪",
+    "done": "تم الرفع",
+    "failed": "فشل الرفع",
+    "tooLarge": "حجم {name} أكبر من {max}.",
+    "cancel": "إلغاء الرفع"
+  },
+  "Errors": {
+    "forbiddenTitle": "ليس لديك صلاحية الوصول إلى هذه الصفحة",
+    "forbiddenBody": "تواصل مع المسؤول إذا كنت تعتقد أنه يجب أن تملك الصلاحية.",
+    "sectionFailed": "تعذّر تحميل هذا القسم.",
+    "unauthorizedTitle": "يرجى تسجيل الدخول"
+  },
+  "Fields": {
+    "title": "المجالات الوظيفية",
+    "name": "اسم المجال",
+    "create": "إنشاء مجال",
+    "created": "تم إنشاء المجال \"{name}\"."
+  },
+  "Offline": {
+    "title": "أنت غير متصل",
+    "body": "هذه الصفحة غير متاحة دون اتصال. أعد الاتصال وحاول مرة أخرى."
+  }
+}

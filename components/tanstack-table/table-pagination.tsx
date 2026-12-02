@@ -48,7 +48,7 @@ export function TablePagination<TData>({ table }: TablePaginationProps<TData>) {
           <button
             onClick={() => table.setPageIndex(0)}
             disabled={!canPrevious}
-            className="px-3 py-2 text-sm font-medium text-gray-500 dark:text-neutral-400 bg-white dark:bg-neutral-900 border border-gray-300 dark:border-neutral-700 rounded-l-md hover:bg-gray-50 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="px-3 py-2 text-sm font-medium text-gray-500 dark:text-neutral-400 bg-white dark:bg-neutral-900 border border-gray-300 dark:border-neutral-700 rounded-s-md hover:bg-gray-50 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             title="First Page"
           >
             «
@@ -72,7 +72,7 @@ export function TablePagination<TData>({ table }: TablePaginationProps<TData>) {
           <button
             onClick={() => table.setPageIndex(pageCount - 1)}
             disabled={!canNext}
-            className="px-3 py-2 text-sm font-medium text-gray-500 dark:text-neutral-400 bg-white dark:bg-neutral-900 border border-gray-300 dark:border-neutral-700 rounded-r-md hover:bg-gray-50 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="px-3 py-2 text-sm font-medium text-gray-500 dark:text-neutral-400 bg-white dark:bg-neutral-900 border border-gray-300 dark:border-neutral-700 rounded-e-md hover:bg-gray-50 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             title="Last Page"
           >
             »

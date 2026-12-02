@@ -40,7 +40,7 @@ export function RHFRadioGroup<T extends FieldValues>({
                   key={opt.value}
                   type="button"
                   onClick={() => onChange(opt.value)}
-                  className={`p-3.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
+                  className={`p-3.5 rounded-xl border text-start flex flex-col justify-between transition-all ${
                     isSelected
                       ? 'bg-indigo-600/15 border-indigo-500 text-indigo-300 shadow-md shadow-indigo-500/10'
                       : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:bg-slate-900 hover:text-slate-200'

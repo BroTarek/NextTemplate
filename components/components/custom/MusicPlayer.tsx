@@ -35,7 +35,7 @@ export const MusicPlayer: React.FC = () => {
         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
         
         {/* Equalizer Bars */}
-        <div className="absolute top-4 right-4 flex items-end gap-1 h-6">
+        <div className="absolute top-4 end-4 flex items-end gap-1 h-6">
           {[40, 70, 30, 90, 50].map((h, i) => (
             <div
               key={i}
@@ -90,7 +90,7 @@ export const MusicPlayer: React.FC = () => {
             onClick={() => setIsPlaying(!isPlaying)}
             className="p-3.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 transition-transform active:scale-95"
           >
-            {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-white ml-0.5" />}
+            {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-white ms-0.5" />}
           </button>
 
           <button className="p-2 text-slate-400 hover:text-white transition-colors">

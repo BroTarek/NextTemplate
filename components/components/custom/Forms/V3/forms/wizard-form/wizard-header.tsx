@@ -23,7 +23,7 @@ export function WizardHeader({ currentStep, totalSteps }: WizardHeaderProps) {
                     </p>
                 </div>
             </div>
-            <div className="text-right">
+            <div className="text-end">
                 <p className="font-semibold text-small text-kaizen-red">
                     Step {currentStep} of {totalSteps}
                 </p>

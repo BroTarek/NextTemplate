@@ -1,0 +1,119 @@
+{
+  "Common": {
+    "appName": "Next Template",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "close": "Close",
+    "search": "Search",
+    "export": "Export",
+    "noResults": "No results found.",
+    "skipToContent": "Skip to main content",
+    "offline": "You are offline. Changes will sync when you reconnect.",
+    "backOnline": "You are back online."
+  },
+  "Nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "fields": "Fields",
+    "audit": "Audit log",
+    "admin": "Admin",
+    "settings": "Settings",
+    "logout": "Sign out",
+    "commandPalette": "Search or jump to… (Ctrl K)",
+    "toggleTheme": "Toggle theme",
+    "language": "Language",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "breadcrumb": "Breadcrumb"
+  },
+  "Auth": {
+    "signInTitle": "Sign in to your account",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "signInWithMicrosoft": "Sign in with Microsoft",
+    "or": "or",
+    "invalidCredentials": "Email or password is incorrect.",
+    "tooManyAttempts": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "mfaTitle": "Two-step verification",
+    "mfaDescription": "Enter the 6-digit code from your authenticator app.",
+    "mfaCode": "Verification code",
+    "verify": "Verify",
+    "mfaInvalid": "That code is not valid. Check your app and try again.",
+    "sessionExpired": "Your session expired. Please sign in again.",
+    "ssoFailed": "Single sign-on failed. Please try again."
+  },
+  "Users": {
+    "title": "Users",
+    "count": "{count, plural, =0 {No users} one {# user} other {# users}}",
+    "selected": "{count, plural, one {# selected} other {# selected}}",
+    "searchPlaceholder": "Search by name or email…",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "createdAt": "Joined",
+    "lastSeen": "Last seen {when}",
+    "allRoles": "All roles",
+    "deleteConfirmTitle": "Delete {name}?",
+    "deleteConfirmBody": "This permanently removes the user and their data.",
+    "deleted": "{name} was deleted.",
+    "undo": "Undo",
+    "favorite": "Mark as favourite",
+    "unfavorite": "Remove from favourites",
+    "loadMore": "Load more",
+    "endOfList": "You have reached the end of the list."
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {name}",
+    "revenue": "Revenue",
+    "activeUsers": "Active users",
+    "signupsByRole": "Sign-ups by role",
+    "revenueTrend": "Revenue over the last 12 months",
+    "recentActivity": "Recent activity",
+    "updatedAt": "Updated {time}"
+  },
+  "Audit": {
+    "title": "Audit log",
+    "created": "{actor} created {entity}",
+    "updated": "{actor} updated {entity}",
+    "deleted": "{actor} deleted {entity}",
+    "login": "{actor} signed in",
+    "field": "Field",
+    "before": "Before",
+    "after": "After",
+    "changes": "{count, plural, one {# change} other {# changes}}",
+    "filterByActor": "Filter by user",
+    "empty": "No activity recorded yet."
+  },
+  "Upload": {
+    "dropHere": "Drag files here or click to browse",
+    "uploading": "Uploading… {percent}%",
+    "done": "Uploaded",
+    "failed": "Upload failed",
+    "tooLarge": "{name} is larger than {max}.",
+    "cancel": "Cancel upload"
+  },
+  "Errors": {
+    "forbiddenTitle": "You don't have access to this page",
+    "forbiddenBody": "Ask an administrator if you think you should.",
+    "sectionFailed": "This section failed to load.",
+    "unauthorizedTitle": "Please sign in"
+  },
+  "Fields": {
+    "title": "Job fields",
+    "name": "Field name",
+    "create": "Create field",
+    "created": "Field \"{name}\" created."
+  },
+  "Offline": {
+    "title": "You're offline",
+    "body": "This page isn't available offline. Reconnect and try again."
+  }
+}

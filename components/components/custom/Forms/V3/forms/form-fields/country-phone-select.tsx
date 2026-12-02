@@ -311,7 +311,7 @@ export function CountryPhoneSelect({
                   </>
                 )}
               </div>
-              <ChevronDown className="h-4 w-4 shrink-0 opacity-50 ml-2" />
+              <ChevronDown className="h-4 w-4 shrink-0 opacity-50 ms-2" />
             </Button>
           </PopoverTrigger>
           <PopoverContent
@@ -320,7 +320,7 @@ export function CountryPhoneSelect({
           >
             <Command className="border-none">
               <div className="flex items-center border-b border-gray-200 px-3">
-                <Search className="mr-2 h-4 w-4 shrink-0 text-gray-400" />
+                <Search className="me-2 h-4 w-4 shrink-0 text-gray-400" />
                 <CommandInput
                   placeholder="Search countries..."
                   value={search}

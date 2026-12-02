@@ -66,7 +66,7 @@ export function Dropdown({
     <DropdownContext.Provider
       value={{ isOpen, setIsOpen, selectedValue, setSelectedValue: handleSelect }}
     >
-      <div ref={containerRef} className={`relative inline-block text-left ${className}`}>
+      <div ref={containerRef} className={`relative inline-block text-start ${className}`}>
         {children}
       </div>
     </DropdownContext.Provider>
@@ -110,7 +110,7 @@ export function DropdownMenu({
   const { isOpen } = useDropdownContext()
   if (!isOpen) return null
 
-  const alignmentClass = align === 'right' ? 'right-0' : 'left-0'
+  const alignmentClass = align === 'right' ? 'end-0' : 'start-0'
 
   return (
     <div

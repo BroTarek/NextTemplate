@@ -122,13 +122,13 @@ export function FieldSelector({
         {/* Search Input */}
         <div className="mb-4">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute start-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
               type="text"
               placeholder="Sales..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 bg-white text-primary-text
+              className="ps-10 pe-4 py-2.5 rounded-lg border border-gray-300 bg-white text-primary-text
                 focus:ring-2 focus:ring-vivid-red/20 focus:border-vivid-red
                 hover:border-vivid-red/60 transition-all duration-200"
             />
@@ -152,7 +152,7 @@ export function FieldSelector({
 
       {/* Fields Grid */}
       <ScrollArea className="h-[280px] rounded-lg border border-gray-200 p-1">
-        <div className="space-y-3 pr-4">
+        <div className="space-y-3 pe-4">
           {filteredFields.map((field) => {
             const isSelected = selectedField === field.fieldData.id;
             return (
@@ -161,7 +161,7 @@ export function FieldSelector({
                 type="button"
                 onClick={() => handleSelectField(field.fieldData.id)}
                 className={cn(
-                  'relative w-full p-4 rounded-lg border text-left transition-all duration-200 group',
+                  'relative w-full p-4 rounded-lg border text-start transition-all duration-200 group',
                   'hover:border-vivid-red/60 hover:shadow-sm',
                   'focus:outline-none focus:ring-2 focus:ring-vivid-red/20 focus:border-vivid-red',
                   isSelected
@@ -171,7 +171,7 @@ export function FieldSelector({
               >
                 {/* Checkmark */}
                 {isSelected && (
-                  <div className="absolute top-3 right-3 w-5 h-5 rounded-full bg-vivid-red flex items-center justify-center">
+                  <div className="absolute top-3 end-3 w-5 h-5 rounded-full bg-vivid-red flex items-center justify-center">
                     <svg
                       className="w-3 h-3 text-white"
                       fill="none"

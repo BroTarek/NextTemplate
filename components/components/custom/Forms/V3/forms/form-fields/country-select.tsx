@@ -140,7 +140,7 @@ export function CountrySelect({
                     />
                     <span className="text-xs font-medium">{region.name}</span>
                     <X
-                      className="w-3 h-3 ml-1 cursor-pointer hover:text-red-700"
+                      className="w-3 h-3 ms-1 cursor-pointer hover:text-red-700"
                       onClick={(e) => removeRegion(region.id, e)}
                     />
                   </Badge>
@@ -155,7 +155,7 @@ export function CountrySelect({
               <span className="text-primary-text/60">{placeholder}</span>
             )}
           </div>
-          <div className="flex items-center gap-1 ml-2">
+          <div className="flex items-center gap-1 ms-2">
             {selectedRegions.length > 0 && (
               <X
                 className="h-4 w-4 text-gray-400 hover:text-vivid-red cursor-pointer"

@@ -206,7 +206,7 @@ export const PDFViewer = () => {
                         <button
                             onClick={handleRotate}
                             title="Rotate Clockwise"
-                            className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 ml-1"
+                            className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 ms-1"
                         >
                             <RotateCw className="w-4 h-4" />
                         </button>
@@ -215,18 +215,18 @@ export const PDFViewer = () => {
                     {/* Right Section: Utilities (Search, Theme, Download, Print) */}
                     <div className="flex items-center gap-2">
                         <div className="relative hidden md:block">
-                            <Search className="w-3.5 h-3.5 absolute left-2.5 top-2 text-slate-400" />
+                            <Search className="w-3.5 h-3.5 absolute start-2.5 top-2 text-slate-400" />
                             <input
                                 type="text"
                                 placeholder="Search PDF..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-36 pl-8 pr-2 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500 placeholder-slate-500"
+                                className="w-36 ps-8 pe-2 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500 placeholder-slate-500"
                             />
                             {searchQuery && (
                                 <button
                                     onClick={() => setSearchQuery('')}
-                                    className="absolute right-2 top-2 text-slate-400 hover:text-white"
+                                    className="absolute end-2 top-2 text-slate-400 hover:text-white"
                                 >
                                     <X className="w-3 h-3" />
                                 </button>
@@ -262,7 +262,7 @@ export const PDFViewer = () => {
                 <div className="flex h-[560px] overflow-hidden relative">
                     {/* Thumbnail Sidebar */}
                     {showSidebar && (
-                        <div className="w-48 bg-slate-800 border-r border-slate-700 p-3 overflow-y-auto space-y-3 flex-shrink-0 custom-scrollbar">
+                        <div className="w-48 bg-slate-800 border-e border-slate-700 p-3 overflow-y-auto space-y-3 flex-shrink-0 custom-scrollbar">
                             <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                 <Layers className="w-3.5 h-3.5" /> Pages ({totalPages})
                             </p>

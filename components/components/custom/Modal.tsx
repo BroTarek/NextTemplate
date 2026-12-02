@@ -39,7 +39,7 @@ const Modal = ({ children, isModalOpen, onClose }: ModalProps) => {
     isModalOpen && (
       <>
         {/**the whole container */}
-        <div className="fixed top-0 bottom-0 left-0 right-0 flex justify-center bg-amber-950">
+        <div className="fixed top-0 bottom-0 start-0 end-0 flex justify-center bg-amber-950">
           <div className="bg-amber-600 flex justify-center w-2xl" ref={ModalRef}>
             <button onClick={()=>onClose()}>close modal</button>
             {children}

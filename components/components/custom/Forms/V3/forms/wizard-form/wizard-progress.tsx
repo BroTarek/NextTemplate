@@ -17,7 +17,7 @@ export function WizardProgress({
     return (
         <div className="relative">
             {/* Progress Line Layer */}
-            <div className="absolute top-5 left-0 w-full h-1 flex px-[10%] z-0">
+            <div className="absolute top-5 start-0 w-full h-1 flex px-[10%] z-0">
                 <div className="w-full flex">
                     {steps.slice(0, -1).map((step) => (
                         <div

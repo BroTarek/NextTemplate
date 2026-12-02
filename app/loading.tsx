@@ -53,7 +53,7 @@ export default function Loading(): React.JSX.Element {
               <div className="h-4 w-12 bg-gray-200 dark:bg-zinc-700 rounded" />
               <div className="h-4 w-1/4 bg-gray-200 dark:bg-zinc-700 rounded" />
               <div className="h-4 w-1/3 bg-gray-200 dark:bg-zinc-700 rounded" />
-              <div className="h-4 w-16 bg-gray-200 dark:bg-zinc-700 rounded ml-auto" />
+              <div className="h-4 w-16 bg-gray-200 dark:bg-zinc-700 rounded ms-auto" />
             </div>
           ))}
         </div>

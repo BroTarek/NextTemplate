@@ -215,13 +215,13 @@ export const FilteringChips = () => {
                 {/* Add Custom Tag Form */}
                 <form onSubmit={handleAddNewTag} className="flex items-center gap-2">
                     <div className="relative flex-1 sm:w-48">
-                        <Tag className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+                        <Tag className="w-3.5 h-3.5 absolute start-3 top-2.5 text-slate-400" />
                         <input
                             type="text"
                             placeholder="Add tag..."
                             value={newTagInput}
                             onChange={(e) => setNewTagInput(e.target.value)}
-                            className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800 dark:text-slate-100"
+                            className="w-full ps-8 pe-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800 dark:text-slate-100"
                         />
                     </div>
                     <button
@@ -294,7 +294,7 @@ export const FilteringChips = () => {
                                 {label}
                                 <button
                                     onClick={() => toggleChip(id)}
-                                    className="hover:text-rose-500 text-blue-400 ml-0.5"
+                                    className="hover:text-rose-500 text-blue-400 ms-0.5"
                                 >
                                     <X className="w-3 h-3" />
                                 </button>

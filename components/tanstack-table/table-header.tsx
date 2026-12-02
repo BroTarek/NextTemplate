@@ -22,7 +22,7 @@ export function TableHeader<TData>({ headerGroups }: TableHeaderProps<TData>) {
                 colSpan={header.colSpan}
                 onClick={isSortable ? header.column.getToggleSortingHandler() : undefined}
                 className={`
-                  px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider
+                  px-6 py-4 text-start text-xs font-semibold uppercase tracking-wider
                   text-gray-500 dark:text-neutral-400 select-none transition-colors
                   ${isSortable ? 'cursor-pointer hover:bg-gray-100 dark:hover:bg-neutral-800/50 hover:text-gray-900 dark:hover:text-neutral-100' : ''}
                 `}

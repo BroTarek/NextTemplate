@@ -38,7 +38,7 @@ export function RHFCheckbox<T extends FieldValues>({
             </div>
           </label>
           {error && (
-            <span className="text-[11px] font-medium text-rose-400 ml-1">
+            <span className="text-[11px] font-medium text-rose-400 ms-1">
               {error.message}
             </span>
           )}

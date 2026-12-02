@@ -142,7 +142,7 @@ export function PositionSelect({
                             <span className="text-primary-text/60">{placeholder}</span>
                         )}
                     </div>
-                    <div className="flex items-center gap-1 ml-2 shrink-0">
+                    <div className="flex items-center gap-1 ms-2 shrink-0">
                         {value && (
                             <X
                                 className="h-4 w-4 text-gray-400 hover:text-vivid-red cursor-pointer"

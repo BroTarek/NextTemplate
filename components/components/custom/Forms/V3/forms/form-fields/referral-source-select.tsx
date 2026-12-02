@@ -123,7 +123,7 @@ export function ReferralSourceSelect({
             <span className="truncate">
               {displayValue || placeholder}
             </span>
-            <ChevronDown className="h-4 w-4 shrink-0 opacity-50 ml-2" />
+            <ChevronDown className="h-4 w-4 shrink-0 opacity-50 ms-2" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
@@ -180,9 +180,9 @@ export function ReferralSourceSelect({
                     placeholder="Search..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="h-9 pl-9"
+                    className="h-9 ps-9"
                   />
-                  <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                  <div className="absolute start-3 top-1/2 transform -translate-y-1/2">
                     <svg
                       className="w-4 h-4 text-gray-400"
                       fill="none"
@@ -211,7 +211,7 @@ export function ReferralSourceSelect({
                         key={source.id}
                         onClick={() => handleSelect(source.id)}
                         className={cn(
-                          "w-full text-left py-2.5 px-3 rounded-md cursor-pointer transition-colors duration-150",
+                          "w-full text-start py-2.5 px-3 rounded-md cursor-pointer transition-colors duration-150",
                           "hover:bg-red-50 hover:text-kaizen-red",
                           "focus:bg-red-50 focus:text-kaizen-red outline-none",
                           value === source.id && "bg-red-50 text-kaizen-red font-medium"
@@ -244,7 +244,7 @@ export function ReferralSourceSelect({
                   <button
                     onClick={() => setShowOtherInput(true)}
                     className={cn(
-                      "w-full text-left py-2.5 px-3 rounded-md cursor-pointer transition-colors duration-150",
+                      "w-full text-start py-2.5 px-3 rounded-md cursor-pointer transition-colors duration-150",
                       "hover:bg-red-50 hover:text-kaizen-red",
                       "focus:bg-red-50 focus:text-kaizen-red outline-none",
                       isCustomValue && "bg-red-50 text-kaizen-red font-medium"

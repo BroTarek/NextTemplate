@@ -96,7 +96,7 @@ export const AutoComplete: React.FC<AutoCompleteProps> = ({
         AutoComplete Search
       </label>
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+        <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
         <input
           type="text"
           value={query}
@@ -108,13 +108,13 @@ export const AutoComplete: React.FC<AutoCompleteProps> = ({
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+          className="w-full bg-slate-900 border border-slate-700/80 rounded-xl ps-10 pe-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
         />
         {query && (
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white transition-colors"
+            className="absolute end-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

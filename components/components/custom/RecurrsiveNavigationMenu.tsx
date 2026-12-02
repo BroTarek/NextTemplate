@@ -150,7 +150,7 @@ const NavItemNode: React.FC<NavItemProps> = ({
             <div
                 onClick={handleClick}
                 style={{ paddingLeft: `${depth * 18 + 12}px` }}
-                className={`group flex items-center justify-between py-2.5 pr-3 my-0.5 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200 ${
+                className={`group flex items-center justify-between py-2.5 pe-3 my-0.5 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200 ${
                     isActive
                         ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                         : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white'
@@ -178,7 +178,7 @@ const NavItemNode: React.FC<NavItemProps> = ({
                     <span className="truncate">{item.label}</span>
                 </div>
 
-                <div className="flex items-center space-x-1.5 ml-2 flex-shrink-0">
+                <div className="flex items-center space-x-1.5 ms-2 flex-shrink-0">
                     {item.badge && (
                         <span
                             className={`px-2 py-0.5 text-xs font-semibold rounded-full border ${
@@ -195,7 +195,7 @@ const NavItemNode: React.FC<NavItemProps> = ({
             </div>
 
             {hasChildren && isExpanded && (
-                <div className="relative pl-2 space-y-0.5 before:absolute before:left-[19px] before:top-0 before:bottom-2 before:w-[1px] before:bg-slate-200 dark:before:bg-slate-800">
+                <div className="relative ps-2 space-y-0.5 before:absolute before:start-[19px] before:top-0 before:bottom-2 before:w-[1px] before:bg-slate-200 dark:before:bg-slate-800">
                     {item.children!.map((child) => (
                         <NavItemNode
                             key={child.id}
@@ -285,18 +285,18 @@ export const RecurrsiveNavigationMenu = () => {
                 <div className="md:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
                     {/* Search Input */}
                     <div className="relative mb-4">
-                        <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                        <Search className="absolute start-3 top-2.5 w-4 h-4 text-slate-400" />
                         <input
                             type="text"
                             placeholder="Filter navigation..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400"
+                            className="w-full ps-9 pe-3 py-2 text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400"
                         />
                     </div>
 
                     {/* Navigation Items */}
-                    <div className="space-y-1 max-h-[480px] overflow-y-auto pr-1 custom-scrollbar">
+                    <div className="space-y-1 max-h-[480px] overflow-y-auto pe-1 custom-scrollbar">
                         {sampleNavData.map((item) => (
                             <NavItemNode
                                 key={item.id}

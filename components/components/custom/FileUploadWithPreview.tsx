@@ -210,14 +210,14 @@ export const FileUploadWithPreview = () => {
                         </span>
                     </h4>
 
-                    <div className="space-y-2.5 max-h-[360px] overflow-y-auto pr-1 custom-scrollbar">
+                    <div className="space-y-2.5 max-h-[360px] overflow-y-auto pe-1 custom-scrollbar">
                         {files.map((file) => (
                             <div
                                 key={file.id}
                                 className="flex items-center justify-between p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
                             >
                                 {/* Thumbnail / File Icon & Details */}
-                                <div className="flex items-center space-x-3 min-w-0 flex-1 pr-4">
+                                <div className="flex items-center space-x-3 min-w-0 flex-1 pe-4">
                                     {file.previewUrl ? (
                                         <div
                                             onClick={() => setPreviewModalUrl(file.previewUrl!)}
@@ -240,7 +240,7 @@ export const FileUploadWithPreview = () => {
 
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center justify-between mb-1">
-                                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate pr-2">
+                                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate pe-2">
                                                 {file.name}
                                             </p>
                                             <span className="text-[11px] font-mono text-slate-400">
@@ -297,7 +297,7 @@ export const FileUploadWithPreview = () => {
                     <div className="relative max-w-3xl max-h-[85vh] bg-slate-900 p-2 rounded-2xl border border-slate-700 shadow-2xl">
                         <button
                             onClick={() => setPreviewModalUrl(null)}
-                            className="absolute -top-3 -right-3 w-8 h-8 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-lg hover:bg-slate-200 transition-colors"
+                            className="absolute -top-3 -end-3 w-8 h-8 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-lg hover:bg-slate-200 transition-colors"
                         >
                             <X className="w-5 h-5" />
                         </button>

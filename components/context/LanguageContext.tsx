@@ -1,7 +1,13 @@
 'use client'
 
+/**
+ * @deprecated Replaced by next-intl (i18n/routing.ts). This client-only context
+ * stored the language in localStorage, so the server always rendered English
+ * first. Kept as a reference for how a hand-rolled i18n context works.
+ */
+
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import { Locale, dictionaries, getDir, TranslationKeys } from '@/dictionaries'
+import { Locale, dictionaries, getDir, TranslationKeys } from '@/components/dictionaries'
 
 interface LanguageContextType {
   locale: Locale

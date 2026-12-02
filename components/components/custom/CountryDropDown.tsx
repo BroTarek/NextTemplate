@@ -173,7 +173,7 @@ const CountryDropDown = ({
         </div>
 
         {/* Action Controls Right Side: Clear Selection Button + Chevron Arrow Icon */}
-        <div className="flex items-center gap-1.5 ml-2 shrink-0">
+        <div className="flex items-center gap-1.5 ms-2 shrink-0">
           {/* Optional Clear Button (Visible only when a country is selected) */}
           {selectedCountry && (
             <button
@@ -204,13 +204,13 @@ const CountryDropDown = ({
       {isOpen && (
         <div
           role="listbox"
-          className="absolute z-50 left-0 right-0 mt-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-hidden transform origin-top transition-all duration-150 animate-in fade-in-50 zoom-in-95" // styling: absolute floating popover panel with high z-index (z-50), box shadow, rounded corners, opening animation
+          className="absolute z-50 start-0 end-0 mt-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-hidden transform origin-top transition-all duration-150 animate-in fade-in-50 zoom-in-95" // styling: absolute floating popover panel with high z-index (z-50), box shadow, rounded corners, opening animation
         >
           {/* Search Bar Container (Sticky at top of dropdown menu) */}
           <div className="p-2 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/80 sticky top-0 z-10">
             <div className="relative flex items-center">
               {/* Search Magnifying Glass Icon inside input left */}
-              <Search className="absolute left-2.5 w-4 h-4 text-gray-400 pointer-events-none" />
+              <Search className="absolute start-2.5 w-4 h-4 text-gray-400 pointer-events-none" />
 
               {/* Search Input Field */}
               <input
@@ -221,7 +221,7 @@ const CountryDropDown = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)} // Updates search filter state dynamically as user types
                 placeholder="Search country name or code..."
-                className="w-full pl-8 pr-7 py-1.5 text-sm bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" // styling: input padding for search icon on left and clear button on right, ring highlight on focus
+                className="w-full ps-8 pe-7 py-1.5 text-sm bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" // styling: input padding for search icon on left and clear button on right, ring highlight on focus
               />
 
               {/* Clear Search Query Button (Visible when search query is typed) */}
@@ -229,7 +229,7 @@ const CountryDropDown = ({
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 rounded-full" // styling: absolute position at right end of search input
+                  className="absolute end-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 rounded-full" // styling: absolute position at right end of search input
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -264,7 +264,7 @@ const CountryDropDown = ({
                     } focus:outline-none focus:bg-blue-50 dark:focus:bg-blue-900/40`} // styling: focus state background match for keyboard navigation
                   >
                     {/* Left Info: Emoji Flag + Name + ISO Codes */}
-                    <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                    <div className="flex items-center gap-2.5 min-w-0 pe-2">
                       <span className="text-xl leading-none select-none shrink-0">
                         {country.emoji}
                       </span>

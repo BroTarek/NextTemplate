@@ -401,7 +401,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
       tableRows = []
       return (
         <div key={`table-wrapper-${keyIndex}`} className="overflow-x-auto my-4 rounded-lg border border-slate-700 shadow-md">
-          <table className="w-full text-left text-sm text-slate-300">
+          <table className="w-full text-start text-sm text-slate-300">
             <thead className="bg-slate-800/90 text-slate-200 uppercase text-xs border-b border-slate-700 font-semibold">
               <tr>
                 {headerRow.map((cell, idx) => (
@@ -516,7 +516,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
       // Blockquotes
       if (line.startsWith('> ')) {
         elements.push(
-          <blockquote key={`bq-${index}`} className="border-l-4 border-cyan-500 bg-slate-800/50 pl-4 py-2 my-3 italic text-slate-300 rounded-r-md">
+          <blockquote key={`bq-${index}`} className="border-s-4 border-cyan-500 bg-slate-800/50 ps-4 py-2 my-3 italic text-slate-300 rounded-e-md">
             {parseInline(line.slice(2))}
           </blockquote>
         )
@@ -546,7 +546,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
       // Unordered Lists
       if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
         elements.push(
-          <li key={`ul-${index}`} className="ml-5 list-disc text-slate-300 my-1">
+          <li key={`ul-${index}`} className="ms-5 list-disc text-slate-300 my-1">
             {parseInline(line.trim().slice(2))}
           </li>
         )
@@ -557,7 +557,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
       const olMatch = line.trim().match(/^(\d+)\.\s+(.*)/)
       if (olMatch) {
         elements.push(
-          <li key={`ol-${index}`} className="ml-5 list-decimal text-slate-300 my-1">
+          <li key={`ol-${index}`} className="ms-5 list-decimal text-slate-300 my-1">
             {parseInline(olMatch[2])}
           </li>
         )

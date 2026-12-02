@@ -272,7 +272,7 @@ export const CountDownTimer = () => {
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                         <Flag className="w-3.5 h-3.5 text-blue-500" /> Recorded Laps ({laps.length})
                     </h4>
-                    <div className="max-h-36 overflow-y-auto space-y-1 pr-1 custom-scrollbar">
+                    <div className="max-h-36 overflow-y-auto space-y-1 pe-1 custom-scrollbar">
                         {laps.map((lapTime, idx) => (
                             <div
                                 key={idx}

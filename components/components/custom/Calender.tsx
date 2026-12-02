@@ -329,7 +329,7 @@ export const Calender = () => {
                                 </button>
                             </div>
                         ) : (
-                            <div className="space-y-2.5 max-h-[360px] overflow-y-auto pr-1 custom-scrollbar">
+                            <div className="space-y-2.5 max-h-[360px] overflow-y-auto pe-1 custom-scrollbar">
                                 {selectedDateEvents.map((ev) => (
                                     <div
                                         key={ev.id}

@@ -361,14 +361,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
                 {/* Double-Click Rewind Ripple Animation */}
                 {rippleRewind && (
-                    <div className="absolute left-10 top-1/2 -translate-y-1/2 bg-white/20 text-white px-6 py-4 rounded-full flex items-center gap-2 animate-ping pointer-events-none">
+                    <div className="absolute start-10 top-1/2 -translate-y-1/2 bg-white/20 text-white px-6 py-4 rounded-full flex items-center gap-2 animate-ping pointer-events-none">
                         <RotateCcw className="w-6 h-6" /> -10s
                     </div>
                 )}
 
                 {/* Double-Click Fast-Forward Ripple Animation */}
                 {rippleForward && (
-                    <div className="absolute right-10 top-1/2 -translate-y-1/2 bg-white/20 text-white px-6 py-4 rounded-full flex items-center gap-2 animate-ping pointer-events-none">
+                    <div className="absolute end-10 top-1/2 -translate-y-1/2 bg-white/20 text-white px-6 py-4 rounded-full flex items-center gap-2 animate-ping pointer-events-none">
                         +10s <RotateCw className="w-6 h-6" />
                     </div>
                 )}
@@ -377,14 +377,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 {!isPlaying && !isBuffering && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/40 pointer-events-none transition-opacity">
                         <div className="w-20 h-20 bg-red-600/90 text-white rounded-full flex items-center justify-center shadow-2xl scale-100 hover:scale-110 transition-transform">
-                            <Play className="w-9 h-9 fill-current ml-1" />
+                            <Play className="w-9 h-9 fill-current ms-1" />
                         </div>
                     </div>
                 )}
 
                 {/* Top Video Header Bar (Overlay) */}
                 <div
-                    className={`absolute top-0 left-0 right-0 p-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent flex items-center justify-between transition-opacity duration-300 pointer-events-none no-click-toggle ${
+                    className={`absolute top-0 start-0 end-0 p-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent flex items-center justify-between transition-opacity duration-300 pointer-events-none no-click-toggle ${
                         showControls || !isPlaying ? 'opacity-100' : 'opacity-0'
                     }`}
                 >
@@ -411,7 +411,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
                 {/* Bottom Youtube Controls Overlay */}
                 <div
-                    className={`absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent transition-opacity duration-300 no-click-toggle ${
+                    className={`absolute bottom-0 start-0 end-0 p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent transition-opacity duration-300 no-click-toggle ${
                         showControls || !isPlaying ? 'opacity-100' : 'opacity-0 pointer-events-none'
                     }`}
                 >
@@ -436,16 +436,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                         {/* Buffered Progress Bar */}
                         <div
                             style={{ width: `${(buffered / (duration || 1)) * 100}%` }}
-                            className="absolute top-0 left-0 bottom-0 bg-white/40 rounded-full pointer-events-none"
+                            className="absolute top-0 start-0 bottom-0 bg-white/40 rounded-full pointer-events-none"
                         />
 
                         {/* Played Progress Bar */}
                         <div
                             style={{ width: `${(currentTime / (duration || 1)) * 100}%` }}
-                            className="absolute top-0 left-0 bottom-0 bg-red-600 rounded-full pointer-events-none relative flex items-center justify-end"
+                            className="absolute top-0 start-0 bottom-0 bg-red-600 rounded-full pointer-events-none relative flex items-center justify-end"
                         >
                             {/* Scrubber Handle Dot */}
-                            <div className="w-3.5 h-3.5 bg-red-600 border-2 border-white rounded-full absolute -right-1.5 opacity-0 group-hover/progress:opacity-100 transition-opacity shadow-md" />
+                            <div className="w-3.5 h-3.5 bg-red-600 border-2 border-white rounded-full absolute -end-1.5 opacity-0 group-hover/progress:opacity-100 transition-opacity shadow-md" />
                         </div>
                     </div>
 
@@ -461,7 +461,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                                 {isPlaying ? (
                                     <Pause className="w-5 h-5 fill-current" />
                                 ) : (
-                                    <Play className="w-5 h-5 fill-current ml-0.5" />
+                                    <Play className="w-5 h-5 fill-current ms-0.5" />
                                 )}
                             </button>
 
@@ -508,7 +508,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                             </div>
 
                             {/* Time Counter */}
-                            <span className="font-mono text-slate-300 text-xs pl-1">
+                            <span className="font-mono text-slate-300 text-xs ps-1">
                                 {formatTime(currentTime)} / {formatTime(duration)}
                             </span>
                         </div>
@@ -528,7 +528,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                                 </button>
 
                                 {showSettingsMenu && (
-                                    <div className="absolute right-0 bottom-10 w-44 bg-slate-900/95 border border-slate-700 rounded-xl p-2 shadow-2xl text-xs space-y-1 z-30 backdrop-blur-md">
+                                    <div className="absolute end-0 bottom-10 w-44 bg-slate-900/95 border border-slate-700 rounded-xl p-2 shadow-2xl text-xs space-y-1 z-30 backdrop-blur-md">
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 py-1 border-b border-slate-800">
                                             Playback Speed
                                         </p>
@@ -610,7 +610,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
                         <button
                             onClick={() => setIsSubscribed(!isSubscribed)}
-                            className={`ml-4 px-4 py-2 text-xs font-bold rounded-full transition-all ${
+                            className={`ms-4 px-4 py-2 text-xs font-bold rounded-full transition-all ${
                                 isSubscribed
                                     ? 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
                                     : 'bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20'

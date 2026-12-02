@@ -1,0 +1,119 @@
+{
+  "Common": {
+    "appName": "Next Template",
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "close": "Cerrar",
+    "search": "Buscar",
+    "export": "Exportar",
+    "noResults": "No se encontraron resultados.",
+    "skipToContent": "Saltar al contenido principal",
+    "offline": "Estás sin conexión. Los cambios se sincronizarán al reconectar.",
+    "backOnline": "Vuelves a estar en línea."
+  },
+  "Nav": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "users": "Usuarios",
+    "fields": "Áreas",
+    "audit": "Registro de auditoría",
+    "admin": "Administración",
+    "settings": "Ajustes",
+    "logout": "Cerrar sesión",
+    "commandPalette": "Buscar o ir a… (Ctrl K)",
+    "toggleTheme": "Cambiar tema",
+    "language": "Idioma",
+    "openMenu": "Abrir navegación",
+    "closeMenu": "Cerrar navegación",
+    "breadcrumb": "Ruta de navegación"
+  },
+  "Auth": {
+    "signInTitle": "Inicia sesión en tu cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "signIn": "Iniciar sesión",
+    "signingIn": "Iniciando sesión…",
+    "signInWithMicrosoft": "Iniciar sesión con Microsoft",
+    "or": "o",
+    "invalidCredentials": "Correo o contraseña incorrectos.",
+    "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo en {minutes, plural, one {# minuto} other {# minutos}}.",
+    "mfaTitle": "Verificación en dos pasos",
+    "mfaDescription": "Introduce el código de 6 dígitos de tu aplicación de autenticación.",
+    "mfaCode": "Código de verificación",
+    "verify": "Verificar",
+    "mfaInvalid": "El código no es válido.",
+    "sessionExpired": "Tu sesión ha caducado. Inicia sesión de nuevo.",
+    "ssoFailed": "El inicio de sesión único falló."
+  },
+  "Users": {
+    "title": "Usuarios",
+    "count": "{count, plural, =0 {Ningún usuario} one {# usuario} other {# usuarios}}",
+    "selected": "{count, plural, one {# seleccionado} other {# seleccionados}}",
+    "searchPlaceholder": "Buscar por nombre o correo…",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "role": "Rol",
+    "createdAt": "Alta",
+    "lastSeen": "Visto {when}",
+    "allRoles": "Todos los roles",
+    "deleteConfirmTitle": "¿Eliminar a {name}?",
+    "deleteConfirmBody": "Esto elimina permanentemente al usuario y sus datos.",
+    "deleted": "{name} fue eliminado.",
+    "undo": "Deshacer",
+    "favorite": "Marcar como favorito",
+    "unfavorite": "Quitar de favoritos",
+    "loadMore": "Cargar más",
+    "endOfList": "Has llegado al final de la lista."
+  },
+  "Dashboard": {
+    "title": "Panel",
+    "welcome": "Bienvenido de nuevo, {name}",
+    "revenue": "Ingresos",
+    "activeUsers": "Usuarios activos",
+    "signupsByRole": "Altas por rol",
+    "revenueTrend": "Ingresos de los últimos 12 meses",
+    "recentActivity": "Actividad reciente",
+    "updatedAt": "Actualizado {time}"
+  },
+  "Audit": {
+    "title": "Registro de auditoría",
+    "created": "{actor} creó {entity}",
+    "updated": "{actor} actualizó {entity}",
+    "deleted": "{actor} eliminó {entity}",
+    "login": "{actor} inició sesión",
+    "field": "Campo",
+    "before": "Antes",
+    "after": "Después",
+    "changes": "{count, plural, one {# cambio} other {# cambios}}",
+    "filterByActor": "Filtrar por usuario",
+    "empty": "Todavía no hay actividad."
+  },
+  "Upload": {
+    "dropHere": "Arrastra archivos aquí o haz clic para elegir",
+    "uploading": "Subiendo… {percent} %",
+    "done": "Subido",
+    "failed": "Error al subir",
+    "tooLarge": "{name} supera {max}.",
+    "cancel": "Cancelar subida"
+  },
+  "Errors": {
+    "forbiddenTitle": "No tienes acceso a esta página",
+    "forbiddenBody": "Pide acceso a un administrador si crees que deberías tenerlo.",
+    "sectionFailed": "No se pudo cargar esta sección.",
+    "unauthorizedTitle": "Inicia sesión"
+  },
+  "Fields": {
+    "title": "Áreas profesionales",
+    "name": "Nombre del área",
+    "create": "Crear área",
+    "created": "Área \"{name}\" creada."
+  },
+  "Offline": {
+    "title": "Sin conexión",
+    "body": "Esta página no está disponible sin conexión."
+  }
+}
