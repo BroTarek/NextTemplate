@@ -1,0 +1,7 @@
+[
+  {
+    "name": "Client JavaScript (all chunks, gzipped)",
+    "path": ".next/static/chunks/**/*.js",
+    "limit": "400 kB"
+  }
+]

@@ -1,0 +1,12 @@
+.next
+out
+build
+coverage
+storybook-static
+playwright-report
+blob-report
+test-results
+node_modules
+package-lock.json
+CHANGELOG.md
+types/api.d.ts

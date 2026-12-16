@@ -1,0 +1,82 @@
+# Tier 3: Storybook build + interaction tests, visual regression (Chromatic),
+# accessibility (Storybook a11y addon in test-runner, axe in E2E),
+# Lighthouse budgets, broken links.
+name: UI quality
+
+on:
+  pull_request:
+  push:
+    branches: [Permissions, main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storybook:
+    name: Storybook build + interaction tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: npm run build-storybook
+      - run: npx playwright install --with-deps chromium
+      - name: Serve Storybook and run @storybook/test-runner
+        run: |
+          npx concurrently -k -s first -n SB,TEST -c magenta,blue \
+            "npx http-server storybook-static --port 6006 --silent" \
+            "npx wait-on tcp:127.0.0.1:6006 && npm run test-storybook -- --url http://127.0.0.1:6006"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook-static
+          path: storybook-static
+          retention-days: 7
+
+  chromatic:
+    name: Visual regression (Chromatic)
+    # Enable by adding repo variable CHROMATIC_ENABLED=true and secret CHROMATIC_PROJECT_TOKEN.
+    if: vars.CHROMATIC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Chromatic needs git history for baselines
+      - uses: ./.github/actions/setup
+      - uses: chromaui/action@0d3e4f43ea1ef503ce91c195428961bf55e57300 # v19.0.0
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          buildScriptName: build-storybook
+          exitZeroOnChanges: false
+          onlyChanged: true
+
+  lighthouse:
+    name: Lighthouse budgets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: npm run build
+      - uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+  links:
+    name: Broken links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --no-progress './**/*.md'
+          fail: true

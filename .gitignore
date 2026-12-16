@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# CI / test artifacts
+/storybook-static
+/playwright-report
+/blob-report
+/test-results
+/.lighthouseci

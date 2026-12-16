@@ -1,0 +1,48 @@
+# Tier 2 + Tier 7: Vercel creates the preview deployment per PR automatically
+# (install the Vercel GitHub integration). This waits for that preview and runs
+# Playwright against its URL.
+# Enable with repo variable VERCEL_PREVIEW_E2E=true. Optional secret
+# VERCEL_AUTOMATION_BYPASS_SECRET if preview deployments are password-protected.
+name: Preview E2E
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e-preview:
+    name: E2E against Vercel preview
+    if: vars.VERCEL_PREVIEW_E2E == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      deployments: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Wait for the Vercel preview
+        id: preview
+        uses: patrickedqvist/wait-for-vercel-preview@d7982701e6fcd3ae073bff929e408e004404d38d # v1.3.3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          max_timeout: 600
+          check_interval: 10
+      - uses: ./.github/actions/setup
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium
+        env:
+          BASE_URL: ${{ steps.preview.outputs.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report-preview
+          path: playwright-report/
+          retention-days: 7

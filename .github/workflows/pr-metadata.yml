@@ -1,0 +1,76 @@
+# Tier 6 (metadata only): conventional PR titles, path labels, size labels.
+# Uses pull_request_target so it also works for PRs from forks. It NEVER checks
+# out or runs PR code. Note: pull_request_target runs the copy of this file on
+# the default branch, so it starts working once merged into it.
+name: PR metadata
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  semantic-title:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+
+  labels:
+    name: Path labels
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        with:
+          sync-labels: true
+
+  size:
+    name: PR size label
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: codelytv/pr-size-labeler@19c335e7695ba922de938806dd129f0a9b992644 # v1.12.0
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          xs_label: size/XS
+          xs_max_size: "10"
+          s_label: size/S
+          s_max_size: "100"
+          m_label: size/M
+          m_max_size: "500"
+          l_label: size/L
+          l_max_size: "1000"
+          xl_label: size/XL
+          fail_if_xl: "false"
+          message_if_xl: >
+            This PR is very large. Consider splitting it into smaller PRs so it is easier to review.
+          files_to_ignore: |
+            package-lock.json

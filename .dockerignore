@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+coverage
+storybook-static
+playwright-report
+blob-report
+test-results
+.git
+.github
+.env*
+*.md

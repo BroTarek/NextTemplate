@@ -1,0 +1,5 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["types/api.d.ts"],
+  "ignoreDependencies": ["@storybook/addon-a11y", "concurrently", "http-server", "wait-on"]
+}

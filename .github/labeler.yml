@@ -1,0 +1,31 @@
+# Path-based labels for actions/labeler.
+app:
+  - changed-files:
+      - any-glob-to-any-file: ["app/**", "pages/**"]
+components:
+  - changed-files:
+      - any-glob-to-any-file: ["components/**"]
+api-client:
+  - changed-files:
+      - any-glob-to-any-file: ["external_api/**", "fetchingDataInNext/**"]
+auth:
+  - changed-files:
+      - any-glob-to-any-file: ["handelingAuth/**"]
+real-time:
+  - changed-files:
+      - any-glob-to-any-file: ["real_time/**"]
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.test.ts", "**/*.test.tsx", "e2e/**", "mocks/**"]
+storybook:
+  - changed-files:
+      - any-glob-to-any-file: [".storybook/**", "**/*.stories.tsx"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**"]
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ["package.json", "package-lock.json"]
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md", "docs/**"]

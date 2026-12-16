@@ -1,0 +1,116 @@
+# Tier 4: bundle-size comment (size-limit), Next.js route-size comparison
+# against the default branch (nextjs-bundle-analysis), unused code (knip),
+# duplicate dependencies (npm dedupe).
+name: Performance budgets
+
+on:
+  pull_request:
+  push:
+    branches: [Permissions, main] # uploads the bundle-analysis baseline
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  size-limit:
+    name: Bundle size (size-limit)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+      # Builds both the PR and its base branch, then comments the difference.
+      - uses: andresz1/size-limit-action@94bc357df29c36c8f8d50ea497c3e225c3c95d1d # v1.8.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          build_script: build
+
+  bundle-analysis:
+    name: Next.js bundle analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read # download the baseline artifact from the default branch
+      pull-requests: write # comment on the PR
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('**/*.ts', '**/*.tsx', '!node_modules/**') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - run: npm run build
+      - name: Analyze bundle
+        run: npx -p nextjs-bundle-analysis@0.5.0 report
+      - name: Upload bundle analysis (baseline for PRs)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundle
+          path: .next/analyze/__bundle_analysis.json
+          retention-days: 30
+      - name: Download baseline from the default branch
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          run_id=$(gh run list --workflow "${{ github.workflow }}" --branch "$BASE" --status success \
+            --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --name bundle --dir .next/analyze/base/bundle || true
+          else
+            echo "::notice::No baseline yet on $BASE; comparison will show this PR's sizes only."
+          fi
+      - name: Compare with baseline
+        if: github.event_name == 'pull_request'
+        run: npx -p nextjs-bundle-analysis@0.5.0 compare
+      - name: Comment on the PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          body=.next/analyze/__bundle_analysis_comment.txt
+          [ -f "$body" ] || exit 0
+          printf '<!-- __NEXTJS_BUNDLE -->\n%s\n' "$(cat "$body")" > comment.md
+          gh pr comment "$PR" --body-file comment.md --edit-last 2>/dev/null \
+            || gh pr comment "$PR" --body-file comment.md
+
+  knip:
+    name: Unused files, exports and dependencies (knip)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: npm run knip
+
+  dedupe:
+    name: Duplicate dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: npm dedupe --dry-run
+        run: |
+          out=$(npm dedupe --dry-run --no-audit --no-fund 2>&1)
+          echo "$out"
+          if echo "$out" | grep -Eq '^(add|remove|change) '; then
+            echo "::error::Duplicate dependencies can be deduped. Run 'npm dedupe' and commit package-lock.json."
+            exit 1
+          fi

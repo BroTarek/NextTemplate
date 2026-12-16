@@ -1,0 +1,81 @@
+# Tier 8: scheduled jobs. Schedules only run from the default branch.
+#   Nightly: full E2E on Chromium/Firefox/WebKit, Lighthouse against production.
+#   Weekly:  dependency + security audit, link checker on docs and site.
+name: Scheduled
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # nightly
+    - cron: "0 6 * * 1" # weekly (Monday)
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        options: [nightly, weekly]
+        default: nightly
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-all-browsers:
+    name: Full E2E (${{ matrix.project }})
+    if: github.event.schedule == '0 2 * * *' || inputs.suite == 'nightly'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.project }}
+      - run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 14
+
+  lighthouse-production:
+    name: Lighthouse against production
+    if: (github.event.schedule == '0 2 * * *' || inputs.suite == 'nightly') && vars.PRODUCTION_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
+        with:
+          urls: ${{ vars.PRODUCTION_URL }}
+          configPath: ./lighthouserc.production.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+  audit:
+    name: Dependency and security audit
+    if: github.event.schedule == '0 6 * * 1' || inputs.suite == 'weekly'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm audit --audit-level=high
+      - name: Outdated packages (informational)
+        run: npm outdated || true
+
+  links:
+    name: Link checker (docs and site)
+    if: github.event.schedule == '0 6 * * 1' || inputs.suite == 'weekly'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --no-progress './**/*.md' ${{ vars.PRODUCTION_URL }}
+          fail: true
