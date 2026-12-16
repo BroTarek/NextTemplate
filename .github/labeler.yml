@@ -29,3 +29,6 @@ dependencies:
 docs:
   - changed-files:
       - any-glob-to-any-file: ["**/*.md", "docs/**"]
+ui-automation:
+  - changed-files:
+      - any-glob-to-any-file: [".claude/**", ".playwright/**", "docs/UI-AUTOMATION.md"]

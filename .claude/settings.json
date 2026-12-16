@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx playwright cli:*)",
+      "Bash(npx --no-install playwright cli:*)",
+      "Bash(npx --no-install playwright --version)",
+      "Bash(playwright-cli:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(npm run dev)",
+      "Bash(npm run e2e:*)"
+    ]
+  }
+}

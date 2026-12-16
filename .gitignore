@@ -46,3 +46,9 @@ next-env.d.ts
 /blob-report
 /test-results
 /.lighthouseci
+
+# Playwright CLI (Claude Code UI automation)
+/.playwright-cli
+# installed by scripts/setup-ui-automation.sh so it matches the installed CLI version
+/.claude/skills/playwright-cli
+/.claude/settings.local.json

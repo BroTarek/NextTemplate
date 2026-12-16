@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## UI testing with Claude Code
+
+Run `bash scripts/setup-ui-automation.sh`, open Claude Code and type
+`/ui-tester /demo/contact`. Three parallel browser agents test the page and report bugs with
+screenshots. Full guide: [docs/UI-AUTOMATION.md](docs/UI-AUTOMATION.md).
+
 ## Getting Started
 
 First, run the development server:
